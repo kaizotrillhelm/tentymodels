@@ -1,8 +1,8 @@
 # tentymodels.com
 
-Static pre-launch landing page for **Tenty Models**.
+Static pre-launch landing page for **Tenty Models** — off-grid, zero-rent, cryptographically verified local AI.
 
-Each visit loads one of four interactive, self-contained campsite editions at random (`Three.js 3D`, `JavaScript`, `SVG`, or `CSS`), with a corner randomizer and edition switcher.
+Each visit loads one of four interactive, self-contained campsite hero editions at random (`Three.js 3D`, `JavaScript`, `SVG`, or `CSS`), paired with an interactive client-side device capability scanner, 6-sector use-case switcher, payback calculator, `TNT-1.0` envelope overview, open-core release map, and early private-compile intake.
 
 ## Live URL
 
@@ -28,7 +28,7 @@ Then open `http://localhost:8080/`.
 
 ## Email List Endpoint
 
-The launch sign-up form in `index.html` is ready to post `{ email, source, edition }` as JSON (`Accept: application/json`) to any static-form or newsletter endpoint (such as Formspree, Buttondown, Web3Forms, or a custom worker).
+The intake form in `index.html` posts `{ email, sector, note, source, edition }` as JSON (`Accept: application/json`) to any static-form or newsletter endpoint (such as Formspree, Buttondown, Web3Forms, or Supabase Edge Functions).
 
 To connect your live list, set either:
 - `data-endpoint="https://your-endpoint-url"` on `<form id="cta-form">` in `index.html`, or

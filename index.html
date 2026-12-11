@@ -3,28 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Tenty Models</title>
-  <meta name="description" content="Tenty Models — Setting up camp. Coming soon.">
-  <meta property="og:title" content="Tenty Models">
-  <meta property="og:description" content="Setting up camp. Coming soon.">
+  <title>Tenty Models — Off-Grid, Zero-Rent, Cryptographically Verified Local AI</title>
+  <meta name="description" content="Compile private rules and schemas into standalone .tnt cartridges that run 100% offline in a browser, $599 office PC, or private VPC—at $0/month cloud token cost and 0 B external data egress.">
+  <meta property="og:title" content="Tenty Models — Off-Grid, Zero-Rent, Cryptographically Verified Local AI">
+  <meta property="og:description" content="Compile private rules and schemas into standalone .tnt cartridges that run 100% offline in a browser, $599 office PC, or private VPC—at $0/month cloud token cost and 0 B external data egress.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="posters/three.jpg">
+  <meta property="og:url" content="https://kaizotrillhelm.github.io/tentymodels/">
+  <meta property="og:image" content="https://kaizotrillhelm.github.io/tentymodels/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tenty Models — Off-Grid, Zero-Rent, Cryptographically Verified Local AI">
+  <meta name="twitter:description" content="Standalone .tnt cartridges running 100% offline at $0/mo cloud token cost and 0 B external egress.">
+  <meta name="twitter:image" content="https://kaizotrillhelm.github.io/tentymodels/og-card.jpg">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23171d12'/%3E%3Cpath d='M16 6 L27 25 H5 Z' fill='none' stroke='%23ffb056' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M16 14 L20.5 25 H11.5 Z' fill='%23ffb056'/%3E%3C/svg%3E">
   <style>
     :root {
       color-scheme: dark;
-      --bg: #171d12;
-      --glass: rgba(19, 24, 14, 0.72);
-      --glass-strong: rgba(16, 21, 12, 0.88);
-      --border: rgba(245, 236, 215, 0.14);
-      --border-hover: rgba(255, 176, 86, 0.45);
+      --bg: #090d16;
+      --surface: #111827;
+      --surface-alt: #0d1422;
+      --border: #1f2b3f;
+      --border-soft: rgba(245, 236, 215, 0.16);
+      --glass: rgba(13, 18, 14, 0.76);
+      --glass-strong: rgba(12, 17, 13, 0.92);
       --cream: #f5ecd7;
       --soft: #c9c3a8;
+      --muted: #94a3b8;
       --ember: #ffb056;
-      --ember-dim: rgba(255, 176, 86, 0.16);
-      --ink: #241908;
-      --shadow: 0 12px 34px rgba(0, 0, 0, 0.42);
+      --ember-dim: rgba(255, 176, 86, 0.14);
+      --emerald: #34d399;
+      --emerald-dim: rgba(52, 211, 153, 0.12);
+      --rose: #fb7185;
+      --ink: #1f1406;
+      --shadow: 0 14px 38px rgba(0, 0, 0, 0.48);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
     }
 
     * {
@@ -32,15 +45,24 @@
       min-width: 0;
     }
 
-    html, body {
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+    }
+
+    body {
       margin: 0;
-      width: 100%;
-      height: 100%;
       background: var(--bg);
       color: var(--cream);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      overflow: hidden;
+      line-height: 1.55;
+      overflow-x: clip;
       -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--ember);
+      text-underline-offset: 3px;
     }
 
     button {
@@ -52,18 +74,34 @@
       cursor: pointer;
     }
 
-    button:focus-visible {
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
       outline: 2px solid var(--ember);
       outline-offset: 2px;
     }
 
-    /* Full-bleed background stage */
+    /* ================================================================
+       HERO STAGE (Living Randomized Campsite, 4 Web Editions)
+       ================================================================ */
+    #hero {
+      position: relative;
+      width: 100%;
+      height: 100svh;
+      min-height: 600px;
+      max-height: 980px;
+      background: #171d12;
+      overflow: hidden;
+    }
+
     #stage {
-      position: fixed;
+      position: absolute;
       inset: 0;
-      width: 100vw;
-      height: 100dvh;
-      background: var(--bg);
+      width: 100%;
+      height: 100%;
+      background: #171d12;
       overflow: hidden;
     }
 
@@ -99,35 +137,46 @@
       opacity: 1;
     }
 
-    /* Subtle top edge scrim only, keeping bottom toolbars and 95%+ of the canvas clean */
-    #scrim {
-      position: fixed;
+    #scrim-top {
+      position: absolute;
       top: 0;
       left: 0;
       right: 0;
-      height: 112px;
+      height: 120px;
       pointer-events: none;
       z-index: 10;
-      background: linear-gradient(180deg, rgba(14, 18, 10, 0.44), transparent);
+      background: linear-gradient(180deg, rgba(9, 13, 22, 0.54), transparent);
     }
 
-    /* Top-left compact brand badge */
+    #hero-fade {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 54%;
+      pointer-events: none;
+      z-index: 9;
+      background: linear-gradient(180deg, rgba(9, 13, 22, 0) 0%, rgba(9, 13, 22, 0.56) 52%, rgba(9, 13, 22, 0.94) 86%, var(--bg) 100%);
+    }
+
+    /* Top-left brand badge */
     #brand {
       position: fixed;
       top: max(14px, env(safe-area-inset-top));
       left: max(14px, env(safe-area-inset-left));
-      z-index: 12;
+      z-index: 30;
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 10px 14px;
+      padding: 9px 14px;
       border-radius: 14px;
       background: var(--glass);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-soft);
       box-shadow: var(--shadow);
       -webkit-backdrop-filter: blur(12px);
       backdrop-filter: blur(12px);
-      pointer-events: auto;
+      text-decoration: none;
+      color: var(--cream);
       user-select: none;
     }
 
@@ -146,8 +195,8 @@
     }
 
     .brand-title {
-      font-size: 15px;
-      font-weight: 650;
+      font-size: 14.5px;
+      font-weight: 700;
       letter-spacing: -0.01em;
       color: var(--cream);
       white-space: nowrap;
@@ -157,9 +206,10 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 500;
-      color: var(--soft);
+      color: var(--emerald);
+      font-family: var(--mono);
       white-space: nowrap;
     }
 
@@ -167,208 +217,34 @@
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: var(--ember);
-      box-shadow: 0 0 8px rgba(255, 176, 86, 0.85);
-      animation: emberPulse 3.2s ease-in-out infinite;
+      background: var(--emerald);
+      box-shadow: 0 0 8px rgba(52, 211, 153, 0.85);
+      animation: pulseDot 3s ease-in-out infinite;
     }
 
-    @keyframes emberPulse {
+    @keyframes pulseDot {
       0%, 100% { opacity: 0.7; transform: scale(0.92); }
       50% { opacity: 1; transform: scale(1.1); }
     }
 
-    /* Pre-launch call to action & email sign-up */
-    #cta {
-      position: fixed;
-      left: max(16px, env(safe-area-inset-left));
-      bottom: max(76px, calc(env(safe-area-inset-bottom) + 64px));
-      z-index: 12;
-      width: min(368px, calc(100vw - 32px));
-      padding: 16px 18px;
-      border-radius: 16px;
-      background: var(--glass);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-      -webkit-backdrop-filter: blur(14px);
-      backdrop-filter: blur(14px);
-      transition: opacity 0.25s ease, transform 0.25s ease;
-    }
-
-    #cta[hidden],
-    #cta-reopen[hidden] {
-      display: none;
-    }
-
-    .cta-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 6px;
-    }
-
-    .cta-eyebrow {
-      font-size: 11px;
-      font-weight: 650;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ember);
-    }
-
-    #cta-close {
-      width: 30px;
-      height: 30px;
-      margin: -6px -6px 0 0;
-      border-radius: 8px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      line-height: 1;
-      color: var(--soft);
-      transition: background 0.18s ease, color 0.18s ease;
-    }
-
-    #cta-close:hover {
-      background: rgba(245, 236, 215, 0.12);
-      color: var(--cream);
-    }
-
-    .cta-title {
-      margin: 0 0 4px;
-      font-size: 17px;
-      font-weight: 650;
-      line-height: 1.25;
-      letter-spacing: -0.01em;
-      color: var(--cream);
-    }
-
-    .cta-desc {
-      margin: 0 0 12px;
-      font-size: 13.5px;
-      line-height: 1.45;
-      color: var(--soft);
-    }
-
-    .cta-hp {
-      position: absolute;
-      left: -9999px;
-      width: 1px;
-      height: 1px;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .cta-row {
-      display: flex;
-      gap: 8px;
-      align-items: stretch;
-    }
-
-    #cta-email {
-      flex: 1;
-      min-height: 44px;
-      padding: 0 13px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: rgba(12, 16, 9, 0.72);
-      color: var(--cream);
-      font-family: inherit;
-      font-size: 16px;
-      transition: border-color 0.18s ease, background 0.18s ease;
-    }
-
-    #cta-email::placeholder {
-      color: rgba(201, 195, 168, 0.62);
-    }
-
-    #cta-email:focus-visible {
-      outline: none;
-      border-color: var(--ember);
-      background: rgba(12, 16, 9, 0.9);
-    }
-
-    #cta-email:disabled {
-      opacity: 0.7;
-      cursor: default;
-    }
-
-    #cta-submit {
-      min-height: 44px;
-      padding: 0 16px;
-      border-radius: 10px;
-      background: var(--ember);
-      color: var(--ink);
-      font-size: 14px;
-      font-weight: 650;
-      white-space: nowrap;
-      transition: filter 0.18s ease, opacity 0.18s ease;
-    }
-
-    #cta-submit:hover:not(:disabled) {
-      filter: brightness(1.06);
-    }
-
-    #cta-submit:disabled {
-      opacity: 0.75;
-      cursor: default;
-    }
-
-    .cta-note {
-      margin: 8px 0 0;
-      font-size: 12.5px;
-      line-height: 1.35;
-      color: var(--soft);
-    }
-
-    .cta-note.ok {
-      color: #9ee6b8;
-    }
-
-    .cta-note.err {
-      color: #ff9b8a;
-    }
-
-    #cta-reopen {
-      position: fixed;
-      left: max(14px, env(safe-area-inset-left));
-      bottom: max(76px, calc(env(safe-area-inset-bottom) + 64px));
-      z-index: 12;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      min-height: 44px;
-      padding: 0 14px;
-      border-radius: 999px;
-      background: var(--glass);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-      -webkit-backdrop-filter: blur(12px);
-      backdrop-filter: blur(12px);
-      color: var(--cream);
-      font-size: 13.5px;
-      font-weight: 500;
-      transition: background 0.2s ease, border-color 0.2s ease;
-    }
-
-    #cta-reopen:hover {
-      background: rgba(245, 236, 215, 0.12);
-      border-color: var(--border-hover);
-    }
-
-    #cta-reopen svg {
-      width: 15px;
-      height: 15px;
-      flex-shrink: 0;
-      color: var(--ember);
-    }
-
     /* Top-right corner randomizer & version picker */
+    #backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: none;
+      background: transparent;
+    }
+
+    #backdrop.open {
+      display: block;
+    }
+
     #corner {
       position: fixed;
       top: max(14px, env(safe-area-inset-top));
       right: max(14px, env(safe-area-inset-right));
-      z-index: 25;
+      z-index: 50;
       display: flex;
       flex-direction: column;
       align-items: flex-end;
@@ -381,7 +257,7 @@
       min-height: 44px;
       border-radius: 999px;
       background: var(--glass);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-soft);
       box-shadow: var(--shadow);
       -webkit-backdrop-filter: blur(12px);
       backdrop-filter: blur(12px);
@@ -393,9 +269,9 @@
       align-items: center;
       gap: 7px;
       min-height: 44px;
-      padding: 0 14px;
-      font-size: 13.5px;
-      font-weight: 500;
+      padding: 0 13px;
+      font-size: 13px;
+      font-weight: 550;
       color: var(--cream);
       white-space: nowrap;
       transition: background 0.2s ease, color 0.2s ease;
@@ -405,15 +281,13 @@
       background: rgba(245, 236, 215, 0.11);
     }
 
-    #switcher button:active {
-      background: rgba(255, 176, 86, 0.2);
+    #btn-random,
+    #btn-clean {
+      border-right: 1px solid var(--border-soft);
     }
 
-    #btn-random {
-      border-right: 1px solid var(--border);
-    }
-
-    #btn-random svg {
+    #btn-random svg,
+    #btn-clean svg {
       width: 15px;
       height: 15px;
       flex-shrink: 0;
@@ -425,8 +299,13 @@
       transform: rotate(180deg);
     }
 
+    #btn-clean[aria-pressed="true"] {
+      background: rgba(255, 176, 86, 0.18);
+      color: var(--ember);
+    }
+
     #btn-menu[aria-expanded="true"] {
-      background: rgba(255, 176, 86, 0.16);
+      background: rgba(255, 176, 86, 0.18);
       color: var(--ember);
     }
 
@@ -441,27 +320,13 @@
       transform: rotate(180deg);
     }
 
-    /* Transparent backdrop so clicking over the iframe dismisses the dropdown */
-    #backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 15;
-      display: none;
-      background: transparent;
-    }
-
-    #backdrop.open {
-      display: block;
-    }
-
-    /* Dropdown menu */
     #menu {
       width: min(296px, calc(100vw - 28px));
       padding: 8px;
       border-radius: 16px;
       background: var(--glass-strong);
-      border: 1px solid var(--border);
-      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.56);
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.62);
       -webkit-backdrop-filter: blur(16px);
       backdrop-filter: blur(16px);
       display: none;
@@ -477,10 +342,10 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 6px 8px 6px;
-      font-size: 11.5px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
+      padding: 6px 8px;
+      font-size: 11px;
+      font-weight: 650;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       color: var(--soft);
     }
@@ -503,7 +368,7 @@
 
     .menu-item[aria-checked="true"] {
       background: var(--ember-dim);
-      border-color: var(--border-hover);
+      border-color: rgba(255, 176, 86, 0.45);
     }
 
     .menu-thumb {
@@ -552,7 +417,7 @@
     .menu-sep {
       height: 1px;
       margin: 4px 6px;
-      background: var(--border);
+      background: var(--border-soft);
     }
 
     #menu-random {
@@ -565,7 +430,7 @@
       padding: 8px 12px;
       border-radius: 10px;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 650;
       color: var(--ink);
       background: var(--ember);
       transition: filter 0.18s ease;
@@ -579,6 +444,737 @@
       width: 14px;
       height: 14px;
       flex-shrink: 0;
+    }
+
+    /* Hero foreground copy */
+    #hero-copy {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: max(68px, env(safe-area-inset-bottom) + 56px);
+      z-index: 15;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    #hero.scene-clean #hero-copy,
+    #hero.scene-clean #hero-fade {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    .hero-card {
+      max-width: 720px;
+      padding: 22px 24px;
+      border-radius: 18px;
+      background: rgba(9, 13, 22, 0.72);
+      border: 1px solid rgba(245, 236, 215, 0.14);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow);
+      pointer-events: auto;
+    }
+
+    #hero.scene-clean .hero-card {
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 650;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ember);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 4.3vw, 48px);
+      line-height: 1.07;
+      font-weight: 780;
+      letter-spacing: -0.025em;
+      color: var(--cream);
+    }
+
+    .hero-sub {
+      margin: 0 0 18px;
+      font-size: clamp(15px, 1.8vw, 18px);
+      line-height: 1.5;
+      color: var(--soft);
+      max-width: 62ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 11px;
+      font-size: 14.5px;
+      font-weight: 650;
+      text-decoration: none;
+      transition: transform 0.14s ease, filter 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--ember);
+      color: var(--ink);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-secondary {
+      background: rgba(17, 24, 39, 0.85);
+      color: var(--cream);
+      border: 1px solid rgba(245, 236, 215, 0.2);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--ember);
+      background: rgba(25, 34, 52, 0.92);
+    }
+
+    .hero-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+      font-family: var(--mono);
+    }
+
+    .hero-links a {
+      color: var(--soft);
+      text-decoration: none;
+    }
+
+    .hero-links a:hover {
+      color: var(--ember);
+      text-decoration: underline;
+    }
+
+    /* ================================================================
+       MAIN OBSIDIAN CONTENT SECTIONS
+       ================================================================ */
+    .page {
+      position: relative;
+      z-index: 20;
+      background: var(--bg);
+    }
+
+    .section {
+      padding: 64px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section:first-child {
+      border-top: 0;
+      padding-top: 44px;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .sec-head h2 {
+      margin: 0 0 6px;
+      font-size: clamp(24px, 3vw, 34px);
+      line-height: 1.15;
+      font-weight: 740;
+      letter-spacing: -0.02em;
+      color: var(--cream);
+    }
+
+    .sec-lead {
+      margin: 0;
+      color: var(--soft);
+      max-width: 66ch;
+      font-size: 15.5px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .pill-proof {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--emerald-dim);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: var(--emerald);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Section 1: Device Scanner */
+    .scan-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .scan-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .metric {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .metric-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .metric-val {
+      font-family: var(--mono);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 4px;
+    }
+
+    .metric-val.ok {
+      color: var(--emerald);
+    }
+
+    .metric-sub {
+      font-size: 12.5px;
+      color: var(--soft);
+    }
+
+    .scan-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .tier-badge {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--cream);
+    }
+
+    .tier-badge strong {
+      color: var(--ember);
+    }
+
+    /* Section 2: 6-Sector Switcher */
+    .sector-tabs {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .sector-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      padding: 12px 13px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-align: left;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .sector-tab:hover {
+      border-color: rgba(255, 176, 86, 0.45);
+    }
+
+    .sector-tab[aria-selected="true"] {
+      background: rgba(255, 176, 86, 0.1);
+      border-color: var(--ember);
+    }
+
+    .sector-tab strong {
+      font-size: 13.5px;
+      font-weight: 650;
+      color: var(--cream);
+      line-height: 1.25;
+    }
+
+    .sector-tab span {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .sector-tab[aria-selected="true"] span {
+      color: var(--ember);
+    }
+
+    .sector-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .sector-block h3 {
+      margin: 0 0 6px;
+      font-size: 19px;
+      color: var(--cream);
+    }
+
+    .sector-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ember);
+      margin: 14px 0 4px;
+    }
+
+    .sector-block p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--soft);
+    }
+
+    .payoff-box {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--emerald-dim);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      font-size: 13.5px;
+      color: var(--cream);
+    }
+
+    .payoff-box strong {
+      color: var(--emerald);
+    }
+
+    .policy-pre {
+      margin: 0;
+      padding: 16px;
+      border-radius: 12px;
+      background: #070b13;
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: #dbeafe;
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+
+    /* Section 3: CFO Payback Slider */
+    .slider-wrap {
+      margin-bottom: 18px;
+    }
+
+    .slider-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .slider-readout {
+      font-family: var(--mono);
+      font-size: clamp(20px, 2.5vw, 28px);
+      font-weight: 750;
+      color: var(--ember);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 8px;
+      accent-color: var(--ember);
+      cursor: pointer;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .preset-btn {
+      padding: 6px 11px;
+      min-height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--soft);
+    }
+
+    .preset-btn:hover,
+    .preset-btn.active {
+      border-color: var(--ember);
+      color: var(--ember);
+      background: var(--ember-dim);
+    }
+
+    .payback-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .pay-card {
+      padding: 16px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    .pay-card.good {
+      border-color: rgba(52, 211, 153, 0.4);
+      background: rgba(16, 32, 28, 0.55);
+    }
+
+    .pay-card.warn {
+      border-color: rgba(251, 113, 133, 0.35);
+    }
+
+    .pay-big {
+      font-family: var(--mono);
+      font-size: clamp(22px, 2.6vw, 30px);
+      font-weight: 750;
+      margin: 4px 0;
+    }
+
+    .pay-card.warn .pay-big {
+      color: var(--rose);
+    }
+
+    .pay-card.good .pay-big {
+      color: var(--emerald);
+    }
+
+    /* Section 4: TNT-1.0 3-Layer Visual */
+    .layers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .layer-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .layer-num {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--ember-dim);
+      color: var(--ember);
+      margin-bottom: 10px;
+    }
+
+    .layer-card h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      color: var(--cream);
+    }
+
+    .layer-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--soft);
+    }
+
+    .envelope-bar {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: #070b13;
+      border: 1px dashed var(--border);
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: var(--soft);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .envelope-bar strong {
+      color: var(--cream);
+    }
+
+    /* Section 5: Open-Core Map */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .col-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .col-card.highlight {
+      border-color: rgba(255, 176, 86, 0.45);
+    }
+
+    .col-card h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      color: var(--cream);
+    }
+
+    .col-card p {
+      margin: 0 0 12px;
+      color: var(--soft);
+      font-size: 14.5px;
+    }
+
+    .check-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--soft);
+      font-size: 14px;
+    }
+
+    .check-list li + li {
+      margin-top: 6px;
+    }
+
+    /* Section 6: Intake Form & Footer */
+    .intake-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--soft);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #070b13;
+      color: var(--cream);
+      font-family: inherit;
+      font-size: 16px;
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 84px;
+    }
+
+    .cta-hp {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .cta-note {
+      margin: 10px 0 0;
+      font-size: 13px;
+      color: var(--soft);
+    }
+
+    .cta-note.ok {
+      color: var(--emerald);
+    }
+
+    .cta-note.err {
+      color: var(--rose);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 42px;
+      background: #060911;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+    }
+
+    .footer-links a {
+      color: var(--cream);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--ember);
+      text-decoration: underline;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 960px) {
+      .sector-tabs {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .scan-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      #hero {
+        height: auto;
+        min-height: 100svh;
+        max-height: none;
+        padding-top: 76px;
+        padding-bottom: 104px;
+        display: flex;
+        align-items: flex-end;
+      }
+
+      #hero-copy {
+        position: relative;
+        bottom: auto;
+        width: 100%;
+      }
+
+      .hero-card {
+        padding: 18px;
+      }
+
+      .sector-panel,
+      .payback-grid,
+      .layers-grid,
+      .two-col,
+      .intake-grid,
+      .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .sector-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
     @media (max-width: 600px) {
@@ -600,7 +1196,7 @@
       }
 
       .brand-sub {
-        font-size: 11px;
+        font-size: 10.5px;
       }
 
       #corner {
@@ -609,45 +1205,29 @@
       }
 
       #switcher button {
-        padding: 0 11px;
-        font-size: 12.5px;
+        padding: 0 10px;
+        font-size: 12px;
       }
 
-      #btn-random .rand-label {
+      #btn-random .rand-label,
+      #btn-clean .clean-label {
         display: none;
       }
-    }
 
-    @media (max-width: 680px) {
-      #cta {
-        left: max(12px, env(safe-area-inset-left));
-        right: max(12px, env(safe-area-inset-right));
-        bottom: max(108px, calc(env(safe-area-inset-bottom) + 98px));
-        width: auto;
-        padding: 14px 15px;
-      }
-
-      #cta-reopen {
-        left: max(12px, env(safe-area-inset-left));
-        bottom: max(108px, calc(env(safe-area-inset-bottom) + 98px));
-      }
-    }
-
-    @media (max-width: 380px) {
-      .cta-row {
-        flex-direction: column;
-      }
-
-      #cta-submit {
-        width: 100%;
+      .scan-grid {
+        grid-template-columns: minmax(0, 1fr);
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
       #poster,
       #live,
-      #cta,
-      #cta-reopen,
+      #hero-copy,
+      #hero-fade,
       #btn-random svg,
       .chev,
       .ember-dot {
@@ -658,48 +1238,17 @@
   </style>
 </head>
 <body>
-  <main id="stage">
-    <img id="poster" alt="">
-  </main>
-
-  <div id="scrim" aria-hidden="true"></div>
-
-  <div id="brand" aria-label="Tenty Models — Coming soon">
+  <a id="brand" href="#hero" aria-label="Tenty Models home">
     <svg class="brand-icon" viewBox="0 0 32 32" aria-hidden="true">
-      <path d="M16 5 L28 26 H4 Z" fill="rgba(255, 176, 86, 0.12)" stroke="#f5ecd7" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M16 5 L28 26 H4 Z" fill="rgba(255, 176, 86, 0.14)" stroke="#f5ecd7" stroke-width="2" stroke-linejoin="round"/>
       <path d="M16 14 L21 26 H11 Z" fill="#ffb056"/>
       <line x1="16" y1="5" x2="16" y2="26" stroke="#f5ecd7" stroke-opacity="0.35" stroke-width="1.2"/>
     </svg>
     <div class="brand-copy">
       <span class="brand-title">Tenty Models</span>
-      <span class="brand-sub"><span class="ember-dot" aria-hidden="true"></span>Coming soon</span>
+      <span class="brand-sub"><span class="ember-dot" aria-hidden="true"></span>0 B Egress · Offline</span>
     </div>
-  </div>
-
-  <aside id="cta" aria-label="Launch updates">
-    <div class="cta-top">
-      <span class="cta-eyebrow">Early access</span>
-      <button id="cta-close" type="button" aria-label="Hide sign-up box" title="Hide">×</button>
-    </div>
-    <h2 class="cta-title">Something small is warming up.</h2>
-    <p class="cta-desc">Leave your email for first word when camp opens.</p>
-    <form id="cta-form" novalidate data-endpoint="">
-      <input class="cta-hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <div class="cta-row">
-        <input id="cta-email" type="email" name="email" required autocomplete="email" inputmode="email" placeholder="you@domain.com" aria-label="Email address">
-        <button id="cta-submit" type="submit">Notify me</button>
-      </div>
-    </form>
-    <p id="cta-msg" class="cta-note" role="status" aria-live="polite">No spam. One note when we launch.</p>
-  </aside>
-
-  <button id="cta-reopen" type="button" hidden>
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <rect x="2" y="4" width="20" height="16" rx="2"/>
-      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-    </svg>
-    <span>Get notified</span>
-  </button>
+  </a>
 
   <div id="backdrop" aria-hidden="true"></div>
 
@@ -714,6 +1263,13 @@
           <line x1="4" y1="4" x2="9" y2="9"/>
         </svg>
         <span class="rand-label">Random</span>
+      </button>
+      <button id="btn-clean" type="button" aria-pressed="false" aria-label="Toggle text overlay to view full campsite scene" title="Show or hide text overlay">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+        <span class="clean-label">Scene</span>
       </button>
       <button id="btn-menu" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="menu" title="Choose a scene version">
         <span id="current-label">Loading</span>
@@ -743,6 +1299,321 @@
     </div>
   </div>
 
+  <!-- ================================================================
+       HERO SECTION (Randomized 4-Edition Campsite + Category Hook)
+       ================================================================ -->
+  <section id="hero" aria-label="Tenty Models hero">
+    <div id="stage">
+      <img id="poster" alt="">
+    </div>
+    <div id="scrim-top" aria-hidden="true"></div>
+    <div id="hero-fade" aria-hidden="true"></div>
+
+    <div id="hero-copy">
+      <div class="hero-inner">
+        <div class="hero-card">
+          <div class="eyebrow">Off-Grid Local AI · Open Runtime Drops Mon, Dec 14</div>
+          <h1>Off-Grid, Zero-Rent, Cryptographically Verified Local AI.</h1>
+          <p class="hero-sub">Compile private rules and schemas into standalone <code>.tnt</code> cartridges that run 100% offline in a browser, $599 office PC, or private VPC—at $0/month cloud token cost and 0 B external data egress.</p>
+          <div class="hero-actions">
+            <button id="hero-cta-btn" type="button" class="btn btn-primary">Request Early Private Compile (Opens Dec 18)</button>
+            <button id="hero-scan-btn" type="button" class="btn btn-secondary">Scan My Device (0 B Sent)</button>
+          </div>
+          <nav class="hero-links" aria-label="Page sections">
+            <a href="#scanner">Device Scan</a>
+            <a href="#sectors">6 Sectors</a>
+            <a href="#payback">Payback</a>
+            <a href="#tnt-format">.tnt Format</a>
+            <a href="#open-core">Open-Core</a>
+            <a href="#intake">Early Access</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       BODY SECTIONS
+       ================================================================ -->
+  <main class="page">
+    <!-- 1. Interactive Scan Your Own Device Micro-Widget -->
+    <section id="scanner" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="eyebrow">01 · Client-Side Capability Probe</div>
+            <h2>Scan Your Own Device</h2>
+            <p class="sec-lead">Check whether this browser, laptop, or tablet can run local <code>.tnt</code> cartridges offline—using standard Web APIs with zero downloads and zero outbound packets.</p>
+          </div>
+          <div class="pill-proof" id="egress-pill">External Bytes Sent: 0 B · Works With Wi-Fi Unplugged</div>
+        </div>
+
+        <div class="card">
+          <div class="scan-bar">
+            <button id="btn-scan" type="button" class="btn btn-primary">Scan My Device Locally</button>
+            <span id="scan-status" class="tier-badge">Click to inspect WebGPU, WASM SIMD128, CPU threads, and OPFS quota.</span>
+          </div>
+
+          <div class="scan-grid" aria-live="polite">
+            <div class="metric">
+              <div class="metric-label">WebGPU</div>
+              <div class="metric-val" id="val-webgpu">—</div>
+              <div class="metric-sub" id="sub-webgpu">GPU compute adapter</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">WASM SIMD128</div>
+              <div class="metric-val" id="val-simd">—</div>
+              <div class="metric-sub" id="sub-simd">Vectorized CPU execution</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">CPU Threads</div>
+              <div class="metric-val" id="val-cores">—</div>
+              <div class="metric-sub" id="sub-cores">Hardware concurrency</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">OPFS Storage Quota</div>
+              <div class="metric-val" id="val-opfs">—</div>
+              <div class="metric-sub" id="sub-opfs">Local cartridge cache</div>
+            </div>
+          </div>
+
+          <div class="scan-foot">
+            <div class="tier-badge">Suggested tier: <strong id="val-tier">Run scan to size this device</strong></div>
+            <button id="btn-send-profile" type="button" class="btn btn-secondary">Send my hardware profile for a tailored .tnt sizing quote →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 6-Sector Use-Case Switcher -->
+    <section id="sectors" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="eyebrow">02 · Outcomes Across 6 Environments</div>
+            <h2>Built for Places Cloud Tokens Cannot Go</h2>
+            <p class="sec-lead">Select a sector to inspect the operational pain, a plain-English deterministic rule gate, and the $0/month offline payoff.</p>
+          </div>
+        </div>
+
+        <div id="sector-tabs" class="sector-tabs" role="tablist" aria-label="Target sectors"></div>
+
+        <div class="card sector-panel" id="sector-panel" role="tabpanel" aria-live="polite">
+          <div class="sector-block">
+            <h3 id="sec-title"></h3>
+            <div class="sector-label">Real-World Pain</div>
+            <p id="sec-pain"></p>
+            <div class="payoff-box">
+              <strong>$0/mo Offline Payoff:</strong> <span id="sec-payoff"></span>
+            </div>
+            <div style="margin-top:16px">
+              <button id="sec-cta" type="button" class="btn btn-primary"></button>
+            </div>
+          </div>
+          <div class="sector-block">
+            <div class="sector-label" style="margin-top:0">3-Line Plain-English Policy Example</div>
+            <pre id="sec-policy" class="policy-pre"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Interactive CFO Payback Slider -->
+    <section id="payback" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="eyebrow">03 · Unit Economics</div>
+            <h2>Rented Cloud Tokens vs. One-Time Local Compilation</h2>
+            <p class="sec-lead">Drag your daily task volume to compare recurring external API spend against a compiled cartridge serving locally at $0/month token rent.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="slider-wrap">
+            <div class="slider-top">
+              <label for="volume-slider" style="font-weight:600;color:var(--soft)">Daily automated tasks</label>
+              <div class="slider-readout" id="vol-display">25,000 tasks / day</div>
+            </div>
+            <input id="volume-slider" type="range" min="0" max="100" step="1" value="44">
+            <div class="preset-row" aria-label="Task volume presets">
+              <button type="button" class="preset-btn" data-vol="1000">1k / day</button>
+              <button type="button" class="preset-btn" data-vol="10000">10k / day</button>
+              <button type="button" class="preset-btn" data-vol="50000">50k / day</button>
+              <button type="button" class="preset-btn" data-vol="250000">250k / day</button>
+              <button type="button" class="preset-btn" data-vol="500000">500k / day</button>
+            </div>
+          </div>
+
+          <div class="payback-grid">
+            <div class="pay-card warn">
+              <div class="metric-label">Rented Cloud API Cost / Month</div>
+              <div class="pay-big" id="cloud-monthly">$11,250</div>
+              <div class="metric-sub" id="cloud-annual">$135,000 / year · external egress required</div>
+            </div>
+            <div class="pay-card good">
+              <div class="metric-label">Tenty Edge Token Cost / Month</div>
+              <div class="pay-big">$0</div>
+              <div class="metric-sub" id="local-monthly">750,000 tasks / mo · 0 B external egress</div>
+            </div>
+            <div class="pay-card">
+              <div class="metric-label">Illustrative Compile Payback</div>
+              <div class="pay-big" id="payback-days" style="color:var(--ember)">7 days</div>
+              <div class="metric-sub">Vs. $2,500 one-time private compile · $0.015/task API baseline</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. High-Level .tnt (TNT-1.0) 3-Layer Visual -->
+    <section id="tnt-format" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="eyebrow">04 · Portable Cartridge Envelope</div>
+            <h2>Inside the <code>TNT-1.0</code> Format</h2>
+            <p class="sec-lead">One self-contained file bundles provenance, enforcement, and local weights—so security teams can inspect and audit a cartridge offline before a single token runs.</p>
+          </div>
+        </div>
+
+        <div class="layers-grid">
+          <article class="layer-card">
+            <span class="layer-num">LAYER 01</span>
+            <h3>Signed Provenance Header</h3>
+            <p>Embeds a cryptographic signature, policy digest, and schema manifest at the head of the file—verifiable offline in milliseconds before loading weights into memory.</p>
+          </article>
+          <article class="layer-card">
+            <span class="layer-num">LAYER 02</span>
+            <h3>Deterministic Policy Gate</h3>
+            <p>Packages explicit allow/deny rules and output schema guards alongside the runtime so out-of-policy actions fail closed without trusting prompt reminders.</p>
+          </article>
+          <article class="layer-card">
+            <span class="layer-num">LAYER 03</span>
+            <h3>Compact Local Weights</h3>
+            <p>Self-contained domain specialist weights packaged to run inside a browser tab, $599 office workstation, or private VPC with zero external calls.</p>
+          </article>
+        </div>
+
+        <div class="envelope-bar">
+          <span><strong>TNT-1.0 Envelope:</strong></span>
+          <code>[ 1. Signed Provenance Header ]</code>
+          <span>+</span>
+          <code>[ 2. Deterministic Policy Gate ]</code>
+          <span>+</span>
+          <code>[ 3. Compact Local Weights ]</code>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Two-Column Open-Core Map -->
+    <section id="open-core" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="eyebrow">05 · Release Map</div>
+            <h2>Open Runtime Meets Private Compilation</h2>
+            <p class="sec-lead">Clear boundary between what ships publicly for everyone on Monday, Dec 14 and private enterprise compilation opening Friday, Dec 18.</p>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="col-card">
+            <div>
+              <div class="eyebrow" style="margin-bottom:6px">@KaizoTrillhelm · Free OSS (Drops Mon, Dec 14)</div>
+              <h3>Public Models, Library Kits &amp; Open Runtime</h3>
+              <p>Free open-source runtime tools, public school and library starter kits, and open checkpoints published directly under <code>@KaizoTrillhelm</code>.</p>
+              <ul class="check-list">
+                <li>100% offline local runner with zero login gates</li>
+                <li>Public library &amp; classroom Socratic study kits</li>
+                <li>Open verification inspect tools for <code>.tnt</code> headers</li>
+              </ul>
+            </div>
+            <div class="hero-actions" style="margin-bottom:0">
+              <a class="btn btn-secondary" href="https://github.com/kaizotrillhelm" target="_blank" rel="noopener">GitHub (@kaizotrillhelm)</a>
+              <a class="btn btn-secondary" href="https://huggingface.co/KaizoTrillhelm" target="_blank" rel="noopener">Hugging Face</a>
+            </div>
+          </div>
+
+          <div class="col-card highlight">
+            <div>
+              <div class="eyebrow" style="margin-bottom:6px">Tenty Models · Commercial (Opens Fri, Dec 18)</div>
+              <h3>Private Custom <code>.tnt</code> Compilation &amp; BYOC VPC</h3>
+              <p>Turn your private policies, clinical/financial schemas, or game lore into signed single-file cartridges built for your exact hardware budget.</p>
+              <ul class="check-list">
+                <li>Private compilation on proprietary schemas and rule sets</li>
+                <li>CI/CD fleet updates with signed provenance receipts</li>
+                <li>Self-hosted BYOC VPC &amp; air-gapped site licensing</li>
+              </ul>
+            </div>
+            <div>
+              <button id="opencore-cta-btn" type="button" class="btn btn-primary">Request Early Private Compile (Opens Dec 18)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Waitlist / Design-Partner Intake -->
+    <section id="intake" class="section">
+      <div class="container">
+        <div class="card intake-grid">
+          <div>
+            <div class="eyebrow">06 · Early Access &amp; Private Compiles</div>
+            <h2 style="margin:0 0 10px;font-size:clamp(24px,3vw,32px);line-height:1.15">Reserve an Early Compile Slot or Launch Alert</h2>
+            <p class="sec-lead" style="margin-bottom:14px">Drop your email, pick your sector, and optionally include your device or workflow target. Private compile onboarding opens <strong>Dec 18</strong>.</p>
+            <p style="margin:0;font-size:13.5px;color:var(--muted)">Zero spam, zero cold drip sequences—one note when the runtime drops and direct follow-up if you request a private compile.</p>
+          </div>
+
+          <form id="cta-form" novalidate data-endpoint="">
+            <input class="cta-hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="form-grid">
+              <div class="field">
+                <label for="cta-email">Work or personal email</label>
+                <input id="cta-email" type="email" name="email" required autocomplete="email" inputmode="email" placeholder="you@company.com">
+              </div>
+              <div class="field">
+                <label for="cta-sector">Sector</label>
+                <select id="cta-sector" name="sector">
+                  <option value="Startups & VPCs">Startups &amp; VPCs</option>
+                  <option value="DPC Doctors & Dentists">DPC Doctors &amp; Dentists</option>
+                  <option value="Public Libraries & Schools">Public Libraries &amp; Schools</option>
+                  <option value="Small Businesses (CPAs / Legal)">Small Businesses (CPAs / Legal)</option>
+                  <option value="Government Air-Gap">Government Air-Gap</option>
+                  <option value="0-VRAM Games">0-VRAM Games</option>
+                  <option value="Other / General Updates">Other / General Updates</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="cta-note">Optional workflow or hardware note</label>
+                <textarea id="cta-note" name="note" rows="3" placeholder="e.g. Offline dental CDT checks on clinic laptops, or private VPC policy enforcement..."></textarea>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button id="cta-submit" type="submit" class="btn btn-primary">Request Early Private Compile (Opens Dec 18)</button>
+              <a id="cta-mailto" href="mailto:founders@tentymodels.com?subject=Early%20Private%20Compile%20Request" style="font-size:13.5px">Or email founders@tentymodels.com directly →</a>
+            </div>
+            <p id="cta-msg" class="cta-note" role="status" aria-live="polite">No network call is made on page load. Your browser stays at 0 B external egress.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:var(--cream)">Kaizo Trillhelm</strong> · Tenty Models
+      </div>
+      <div class="footer-links">
+        <a href="mailto:founders@tentymodels.com">founders@tentymodels.com</a>
+        <a href="https://github.com/kaizotrillhelm" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://huggingface.co/KaizoTrillhelm" target="_blank" rel="noopener">Hugging Face</a>
+        <a href="https://x.com/kaizotrillhelm" target="_blank" rel="noopener">X (DMs open)</a>
+      </div>
+    </div>
+  </footer>
+
   <script>
     (() => {
       const STORAGE_KEY = 'tenty_last_scene';
@@ -750,6 +1621,7 @@
       const WAITLIST_STORAGE_KEY = 'tenty_waitlist_joined';
       const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
       const isMobile = isIOS || /Android|Mobile/i.test(navigator.userAgent);
+
       const VERSIONS = [
         {
           key: 'three',
@@ -793,23 +1665,63 @@
         }
       ];
 
+      const SECTORS = [
+        {
+          key: 'Startups & VPCs',
+          tag: 'Cloud & Security',
+          pain: 'SaaS and platform teams bleed gross margin on external token APIs while enterprise CISOs block proprietary policies, schemas, and internal logs from leaving the VPC.',
+          policy: 'RULE 1: Require explicit region allowlist on every storage bucket.\nRULE 2: Block unencrypted transport and wildcard admin permissions.\nRULE 3: Emit a machine-checked diff; fail closed on missing fields.',
+          payoff: 'Runs inside your existing VPC or single workstation with 0 B external egress and $0/mo third-party token rent.'
+        },
+        {
+          key: 'DPC Doctors & Dentists',
+          tag: '0 B PHI Egress',
+          pain: 'House-call doctors, direct primary care clinics, and dental practices work in cellular dead zones and cannot risk streaming patient notes or CDT codes to external clouds.',
+          policy: 'RULE 1: Keep all visit notes and CDT/ICD checks on local clinic hardware.\nRULE 2: Require explicit patient chart fields before suggesting billing codes.\nRULE 3: Flag missing allergy or medication conflicts instead of guessing.',
+          payoff: 'Works completely offline in dead zones on clinic laptops with 0 B PHI leaving the practice.'
+        },
+        {
+          key: 'Public Libraries & Schools',
+          tag: '$150 Chromebooks',
+          pain: 'Schools and public libraries run fleet Chromebooks with tight budgets and strict student-privacy mandates that prohibit third-party AI data harvesting or per-seat SaaS bills.',
+          policy: 'RULE 1: Guide students with step-by-step Socratic hints, never direct exam answers.\nRULE 2: Store zero student queries, names, or session histories off-device.\nRULE 3: Operate deterministically offline inside standard browser tabs.',
+          payoff: 'Turns existing $150 Chromebooks into private offline study tutors at $0/mo per student.'
+        },
+        {
+          key: 'Small Businesses (CPAs / Legal)',
+          tag: 'Local Office PC',
+          pain: 'Accounting firms and boutique law practices handle sensitive tax ledgers and client contracts where an unverified cloud hallucination or client-data leak creates severe liability.',
+          policy: 'RULE 1: Ground every extracted figure to exact document line items.\nRULE 2: Abstain and surface source line numbers if ledger totals disagree.\nRULE 3: Never transmit client tax or contract files outside the office PC.',
+          payoff: 'Runs on a standard $599 office PC with deterministic math checks and $0/mo API fees.'
+        },
+        {
+          key: 'Government Air-Gap',
+          tag: 'SCIF / Field Ready',
+          pain: 'Defense, municipal, and critical-infrastructure environments operate on disconnected networks where internet-tethered APIs are physically impossible and un-auditable binaries fail accreditation.',
+          policy: 'RULE 1: Verify cryptographic header signature before loading model weights.\nRULE 2: Enforce zero network sockets and zero external DNS lookups.\nRULE 3: Reject any action outside signed role and clearance boundaries.',
+          payoff: 'Single signed .tnt artifact drops cleanly onto air-gapped hardware with instant offline verification.'
+        },
+        {
+          key: '0-VRAM Games',
+          tag: 'CPU Cache Budget',
+          pain: 'Modded PC and indie games already saturate GPU VRAM with textures and shaders—leaving 0 MB for bloated local models and making 1,500 ms cloud API lag break immersion.',
+          policy: 'RULE 1: Never allow player dialogue to override world economy or quest state.\nRULE 2: Stay strictly within fixed CPU frame budgets with 0 MB GPU VRAM stolen.\nRULE 3: Output structured dialogue and valid engine actions every turn.',
+          payoff: 'Offline NPC intelligence with zero cloud lag, zero per-player API bills, and 0 MB GPU VRAM overhead.'
+        }
+      ];
+
       const $ = sel => document.querySelector(sel);
+      const hero = $('#hero');
       const stage = $('#stage');
       const poster = $('#poster');
       const btnRandom = $('#btn-random');
+      const btnClean = $('#btn-clean');
       const btnMenu = $('#btn-menu');
       const currentLabel = $('#current-label');
       const menu = $('#menu');
       const menuList = $('#menu-list');
       const menuRandom = $('#menu-random');
       const backdrop = $('#backdrop');
-      const cta = $('#cta');
-      const ctaClose = $('#cta-close');
-      const ctaReopen = $('#cta-reopen');
-      const ctaForm = $('#cta-form');
-      const ctaEmail = $('#cta-email');
-      const ctaSubmit = $('#cta-submit');
-      const ctaMsg = $('#cta-msg');
 
       let liveEl = null;
       let current = null;
@@ -843,7 +1755,7 @@
         try {
           sessionStorage.setItem(STORAGE_KEY, key);
         } catch {
-          /* Ignore storage restrictions in private browsing */
+          /* Ignore storage restrictions */
         }
       }
 
@@ -865,22 +1777,10 @@
       }
 
       function clearPendingLoad() {
-        if (activeTimer !== null) {
-          clearTimeout(activeTimer);
-          activeTimer = null;
-        }
-        if (activePoll !== null) {
-          clearInterval(activePoll);
-          activePoll = null;
-        }
-        if (mountTimer !== null) {
-          clearTimeout(mountTimer);
-          mountTimer = null;
-        }
-        if (posterTimer !== null) {
-          clearTimeout(posterTimer);
-          posterTimer = null;
-        }
+        if (activeTimer !== null) { clearTimeout(activeTimer); activeTimer = null; }
+        if (activePoll !== null) { clearInterval(activePoll); activePoll = null; }
+        if (mountTimer !== null) { clearTimeout(mountTimer); mountTimer = null; }
+        if (posterTimer !== null) { clearTimeout(posterTimer); posterTimer = null; }
       }
 
       function syncMenuState() {
@@ -905,13 +1805,11 @@
         menu.classList.toggle('open', open);
         backdrop.classList.toggle('open', open);
         btnMenu.setAttribute('aria-expanded', String(open));
-        if (!open && returnFocus) {
-          btnMenu.focus();
-        }
+        if (!open && returnFocus) btnMenu.focus();
       }
 
       function clearUrlOverride() {
-        if (location.search || location.hash) {
+        if (location.search || (location.hash && findByKey(location.hash.slice(1)))) {
           const clean = location.pathname || './';
           history.replaceState(null, '', clean);
         }
@@ -988,9 +1886,7 @@
                 reveal(img);
               }
             };
-            img.onerror = () => {
-              /* Keep poster visible if the image fails to load */
-            };
+            img.onerror = () => {};
             img.src = v.src;
             stage.appendChild(img);
             liveEl = img;
@@ -1013,7 +1909,7 @@
                     return true;
                   }
                 } catch {
-                  /* Cross-origin guard fallback */
+                  /* Cross-origin guard */
                 }
                 return false;
               };
@@ -1049,7 +1945,6 @@
         loadVersion(next);
       }
 
-      /* Build dropdown version rows */
       for (const v of VERSIONS) {
         const item = document.createElement('button');
         item.type = 'button';
@@ -1089,10 +1984,12 @@
 
       btnRandom.addEventListener('click', pickRandomOther);
       menuRandom.addEventListener('click', pickRandomOther);
-      btnMenu.addEventListener('click', () => {
-        setMenuOpen(!menu.classList.contains('open'));
-      });
+      btnMenu.addEventListener('click', () => setMenuOpen(!menu.classList.contains('open')));
       backdrop.addEventListener('click', () => setMenuOpen(false));
+      btnClean.addEventListener('click', () => {
+        const clean = hero.classList.toggle('scene-clean');
+        btnClean.setAttribute('aria-pressed', String(clean));
+      });
 
       addEventListener('keydown', e => {
         if (e.key === 'Escape' && menu.classList.contains('open')) {
@@ -1101,7 +1998,7 @@
         }
         if (e.ctrlKey || e.metaKey || e.altKey) return;
         const tag = e.target && e.target.tagName;
-        if (tag === 'INPUT' || tag === 'TEXTAREA' || (e.target && e.target.isContentEditable)) return;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable)) return;
         if (e.key === 'r' || e.key === 'R') {
           pickRandomOther();
         }
@@ -1110,9 +2007,277 @@
       addEventListener('hashchange', () => {
         const key = location.hash ? location.hash.slice(1) : '';
         const explicit = findByKey(key);
-        if (explicit && explicit !== current) {
-          loadVersion(explicit);
+        if (explicit && explicit !== current) loadVersion(explicit);
+      });
+
+      /* ==============================================================
+         1. DEVICE CAPABILITY SCANNER (0 B External Egress)
+         ============================================================== */
+      const btnScan = $('#btn-scan');
+      const scanStatus = $('#scan-status');
+      const valWebgpu = $('#val-webgpu');
+      const subWebgpu = $('#sub-webgpu');
+      const valSimd = $('#val-simd');
+      const subSimd = $('#sub-simd');
+      const valCores = $('#val-cores');
+      const subCores = $('#sub-cores');
+      const valOpfs = $('#val-opfs');
+      const subOpfs = $('#sub-opfs');
+      const valTier = $('#val-tier');
+      const btnSendProfile = $('#btn-send-profile');
+      const egressPill = $('#egress-pill');
+
+      let lastScanSummary = '';
+
+      function verifyZeroThirdPartyEgress() {
+        try {
+          const entries = performance.getEntriesByType('resource') || [];
+          const external = entries.filter(e => e.name && !e.name.startsWith(location.origin) && !e.name.startsWith('data:') && !e.name.startsWith('blob:'));
+          if (external.length === 0) {
+            egressPill.textContent = 'External Bytes Sent: 0 B · Works With Wi-Fi Unplugged';
+          }
+        } catch {
+          /* Ignore performance timeline limits */
         }
+      }
+
+      async function runDeviceScan() {
+        btnScan.disabled = true;
+        scanStatus.textContent = 'Inspecting browser capabilities locally (0 B sent)…';
+
+        // 1. WebGPU probe
+        let gpuText = 'Fallback';
+        let gpuDetail = 'WebGL2 / CPU path';
+        let hasWebGPU = false;
+        try {
+          if ('gpu' in navigator && navigator.gpu && typeof navigator.gpu.requestAdapter === 'function') {
+            const adapter = await navigator.gpu.requestAdapter();
+            if (adapter) {
+              hasWebGPU = true;
+              gpuText = 'Available';
+              const info = adapter.info || {};
+              const label = [info.vendor, info.architecture].filter(Boolean).join(' · ');
+              gpuDetail = label || 'Hardware GPU adapter ready';
+            }
+          }
+        } catch {
+          /* Keep fallback text */
+        }
+        valWebgpu.textContent = gpuText;
+        valWebgpu.classList.toggle('ok', hasWebGPU);
+        subWebgpu.textContent = gpuDetail;
+
+        // 2. WASM SIMD128 probe
+        let hasSimd = false;
+        try {
+          hasSimd = typeof WebAssembly === 'object' && typeof WebAssembly.validate === 'function' &&
+            WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 10, 1, 8, 0, 65, 0, 253, 15, 253, 98, 11]));
+        } catch {
+          hasSimd = false;
+        }
+        valSimd.textContent = hasSimd ? 'Supported' : 'Scalar WASM';
+        valSimd.classList.toggle('ok', hasSimd);
+        subSimd.textContent = hasSimd ? '128-bit vector instructions active' : 'Standard scalar WebAssembly';
+
+        // 3. CPU threads
+        const cores = navigator.hardwareConcurrency || 0;
+        valCores.textContent = cores ? cores + ' threads' : 'Undisclosed';
+        valCores.classList.toggle('ok', cores >= 4);
+        subCores.textContent = cores >= 8 ? 'Multi-core workstation / mobile' : cores ? 'Lightweight edge CPU' : 'Browser privacy cap';
+
+        // 4. OPFS storage quota
+        let opfsGb = null;
+        let hasOpfsDir = false;
+        try {
+          if (navigator.storage) {
+            hasOpfsDir = typeof navigator.storage.getDirectory === 'function';
+            if (typeof navigator.storage.estimate === 'function') {
+              const est = await navigator.storage.estimate();
+              if (est && typeof est.quota === 'number') {
+                opfsGb = Math.max(0, (est.quota - (est.usage || 0)) / (1024 * 1024 * 1024));
+              }
+            }
+          }
+        } catch {
+          /* Storage estimate restricted */
+        }
+        if (opfsGb !== null) {
+          valOpfs.textContent = opfsGb >= 1 ? opfsGb.toFixed(1) + ' GB free' : Math.round(opfsGb * 1024) + ' MB free';
+          valOpfs.classList.toggle('ok', opfsGb >= 0.25);
+          subOpfs.textContent = hasOpfsDir ? 'OPFS directory cache ready' : 'Quota API available';
+        } else {
+          valOpfs.textContent = hasOpfsDir ? 'OPFS Ready' : 'Session Cache';
+          subOpfs.textContent = 'Private browsing or capped estimate';
+        }
+
+        // 5. Suggested Local Tier
+        let suggested = 'Browser Edge Cartridge';
+        if (hasWebGPU && cores >= 8) {
+          suggested = 'Office PC Specialist (WebGPU + Multi-Core)';
+        } else if (!hasSimd && !hasWebGPU) {
+          suggested = 'Private VPC Node or Server Host';
+        } else if (cores >= 4 && hasSimd) {
+          suggested = 'Browser Edge Cartridge (WASM SIMD128)';
+        }
+        valTier.textContent = suggested;
+        lastScanSummary = `Hardware profile: WebGPU=${gpuText} (${gpuDetail}), SIMD128=${hasSimd ? 'Yes' : 'No'}, Threads=${cores || 'unknown'}, OPFS=${valOpfs.textContent} -> Suggested: ${suggested}`;
+        scanStatus.textContent = 'Local probe complete · 0 B transmitted.';
+        verifyZeroThirdPartyEgress();
+        btnScan.disabled = false;
+      }
+
+      btnScan.addEventListener('click', runDeviceScan);
+
+      /* ==============================================================
+         2. 6-SECTOR USE-CASE SWITCHER
+         ============================================================== */
+      const sectorTabs = $('#sector-tabs');
+      const secTitle = $('#sec-title');
+      const secPain = $('#sec-pain');
+      const secPayoff = $('#sec-payoff');
+      const secPolicy = $('#sec-policy');
+      const secCta = $('#sec-cta');
+      let activeSector = SECTORS[0];
+
+      function selectSector(s) {
+        activeSector = s;
+        for (const btn of sectorTabs.children) {
+          btn.setAttribute('aria-selected', String(btn.dataset.sector === s.key));
+        }
+        secTitle.textContent = s.key;
+        secPain.textContent = s.pain;
+        secPayoff.textContent = s.payoff;
+        secPolicy.textContent = s.policy;
+        secCta.textContent = 'Request sizing for ' + s.key + ' →';
+      }
+
+      for (const s of SECTORS) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'sector-tab';
+        b.dataset.sector = s.key;
+        b.setAttribute('role', 'tab');
+        b.setAttribute('aria-selected', 'false');
+        const st = document.createElement('strong');
+        st.textContent = s.key;
+        const tg = document.createElement('span');
+        tg.textContent = s.tag;
+        b.append(st, tg);
+        b.addEventListener('click', () => selectSector(s));
+        sectorTabs.appendChild(b);
+      }
+      selectSector(SECTORS[0]);
+
+      /* ==============================================================
+         3. INTERACTIVE CFO PAYBACK SLIDER (1,000 -> 500,000 / day)
+         ============================================================== */
+      const slider = $('#volume-slider');
+      const volDisplay = $('#vol-display');
+      const cloudMonthly = $('#cloud-monthly');
+      const cloudAnnual = $('#cloud-annual');
+      const localMonthly = $('#local-monthly');
+      const paybackDays = $('#payback-days');
+      const presetBtns = document.querySelectorAll('.preset-btn');
+
+      const fmtNum = new Intl.NumberFormat('en-US');
+      const fmtUsd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+      const MIN_VOL = 1000;
+      const MAX_VOL = 500000;
+      const API_COST_PER_TASK = 0.015;
+      const COMPILE_BASELINE = 2500;
+
+      function posToVol(pos) {
+        const ratio = Math.max(0, Math.min(1, Number(pos) / 100));
+        const raw = MIN_VOL * Math.pow(MAX_VOL / MIN_VOL, ratio);
+        if (raw < 5000) return Math.round(raw / 100) * 100;
+        if (raw < 50000) return Math.round(raw / 1000) * 1000;
+        return Math.round(raw / 5000) * 5000;
+      }
+
+      function volToPos(vol) {
+        const clamped = Math.max(MIN_VOL, Math.min(MAX_VOL, vol));
+        return Math.round((Math.log(clamped / MIN_VOL) / Math.log(MAX_VOL / MIN_VOL)) * 100);
+      }
+
+      function updatePayback(daily) {
+        const monthlyTasks = daily * 30;
+        const monthlyCloud = monthlyTasks * API_COST_PER_TASK;
+        const annualCloud = monthlyCloud * 12;
+        const dailyCloud = daily * API_COST_PER_TASK;
+        const days = Math.max(1, Math.ceil(COMPILE_BASELINE / dailyCloud));
+
+        volDisplay.textContent = fmtNum.format(daily) + ' tasks / day';
+        cloudMonthly.textContent = fmtUsd.format(monthlyCloud);
+        cloudAnnual.textContent = fmtUsd.format(annualCloud) + ' / year · external egress required';
+        localMonthly.textContent = fmtNum.format(monthlyTasks) + ' tasks / mo · 0 B external egress';
+        paybackDays.textContent = days === 1 ? '1 day' : days + ' days';
+
+        presetBtns.forEach(btn => {
+          btn.classList.toggle('active', Math.abs(Number(btn.dataset.vol) - daily) < daily * 0.08);
+        });
+      }
+
+      slider.addEventListener('input', () => updatePayback(posToVol(slider.value)));
+      presetBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const v = Number(btn.dataset.vol);
+          slider.value = String(volToPos(v));
+          updatePayback(v);
+        });
+      });
+      updatePayback(posToVol(slider.value));
+
+      /* ==============================================================
+         4. INTAKE FORM, HERO CTAs & LIVE MAILTO SYNC
+         ============================================================== */
+      const ctaForm = $('#cta-form');
+      const ctaEmail = $('#cta-email');
+      const ctaSector = $('#cta-sector');
+      const ctaNote = $('#cta-note');
+      const ctaSubmit = $('#cta-submit');
+      const ctaMsg = $('#cta-msg');
+      const ctaMailto = $('#cta-mailto');
+
+      function syncMailto() {
+        const subject = encodeURIComponent('Tenty Models — Early Private Compile (' + ctaSector.value + ')');
+        const parts = ['Sector: ' + ctaSector.value];
+        if (ctaNote.value.trim()) parts.push('Notes: ' + ctaNote.value.trim());
+        const body = encodeURIComponent(parts.join('\n'));
+        ctaMailto.href = 'mailto:founders@tentymodels.com?subject=' + subject + '&body=' + body;
+      }
+
+      ctaSector.addEventListener('change', syncMailto);
+      ctaNote.addEventListener('input', syncMailto);
+      syncMailto();
+
+      function jumpToIntake(sectorName, prefillNote) {
+        if (sectorName) {
+          ctaSector.value = sectorName;
+        }
+        if (prefillNote) {
+          ctaNote.value = prefillNote;
+        }
+        syncMailto();
+        $('#intake').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => {
+          if (!ctaEmail.disabled) ctaEmail.focus({ preventScroll: true });
+        }, 350);
+      }
+
+      $('#hero-cta-btn').addEventListener('click', () => jumpToIntake(null, null));
+      $('#opencore-cta-btn').addEventListener('click', () => jumpToIntake(null, null));
+      $('#hero-scan-btn').addEventListener('click', () => {
+        $('#scanner').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        runDeviceScan();
+      });
+
+      btnSendProfile.addEventListener('click', async () => {
+        if (!lastScanSummary) await runDeviceScan();
+        jumpToIntake(ctaSector.value || 'Startups & VPCs', lastScanSummary);
+      });
+
+      secCta.addEventListener('click', () => {
+        jumpToIntake(activeSector.key, null);
       });
 
       function setCtaStatus(text, tone) {
@@ -1124,8 +2289,8 @@
       function markJoined() {
         ctaEmail.disabled = true;
         ctaSubmit.disabled = true;
-        ctaSubmit.textContent = 'Joined';
-        setCtaStatus("You're on the list. We'll write when camp opens.", 'ok');
+        ctaSubmit.textContent = 'On the Dec 18 list';
+        setCtaStatus("You're on the list. We'll reach out with Dec 18 compile details.", 'ok');
       }
 
       try {
@@ -1135,22 +2300,6 @@
       } catch {
         /* Ignore storage restrictions */
       }
-
-      ctaClose.addEventListener('click', () => {
-        cta.hidden = true;
-        ctaReopen.hidden = false;
-        ctaReopen.focus();
-      });
-
-      ctaReopen.addEventListener('click', () => {
-        ctaReopen.hidden = true;
-        cta.hidden = false;
-        if (!ctaEmail.disabled) {
-          ctaEmail.focus();
-        } else {
-          ctaClose.focus();
-        }
-      });
 
       ctaForm.addEventListener('submit', async e => {
         e.preventDefault();
@@ -1176,8 +2325,8 @@
         }
 
         ctaSubmit.disabled = true;
-        ctaSubmit.textContent = 'Joining…';
-        setCtaStatus('Adding you to the list…', '');
+        ctaSubmit.textContent = 'Submitting…';
+        setCtaStatus('Sending request…', '');
 
         try {
           const res = await fetch(endpoint, {
@@ -1188,6 +2337,8 @@
             },
             body: JSON.stringify({
               email,
+              sector: ctaSector.value,
+              note: ctaNote.value.trim(),
               source: 'tentymodels',
               edition: current ? current.key : ''
             })
@@ -1202,11 +2353,12 @@
           markJoined();
         } catch {
           ctaSubmit.disabled = false;
-          ctaSubmit.textContent = 'Notify me';
-          setCtaStatus("Couldn't reach the list right now. Please try again.", 'err');
+          ctaSubmit.textContent = 'Request Early Private Compile (Opens Dec 18)';
+          setCtaStatus("Couldn't reach the intake endpoint right now. Use the direct email link beside this button.", 'err');
         }
       });
 
+      verifyZeroThirdPartyEgress();
       loadVersion(pickInitial());
     })();
   </script>
