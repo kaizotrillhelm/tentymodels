@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tenty Models</title>
+  <meta name="description" content="Tenty Models — Setting up camp. Coming soon.">
+  <meta property="og:title" content="Tenty Models">
+  <meta property="og:description" content="Setting up camp. Coming soon.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="posters/three.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23171d12'/%3E%3Cpath d='M16 6 L27 25 H5 Z' fill='none' stroke='%23ffb056' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M16 14 L20.5 25 H11.5 Z' fill='%23ffb056'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #171d12;
+      --glass: rgba(19, 24, 14, 0.72);
+      --glass-strong: rgba(16, 21, 12, 0.88);
+      --border: rgba(245, 236, 215, 0.14);
+      --border-hover: rgba(255, 176, 86, 0.45);
+      --cream: #f5ecd7;
+      --soft: #c9c3a8;
+      --ember: #ffb056;
+      --ember-dim: rgba(255, 176, 86, 0.16);
+      --ink: #241908;
+      --shadow: 0 12px 34px rgba(0, 0, 0, 0.42);
+    }
+
+    * {
+      box-sizing: border-box;
+      min-width: 0;
+    }
+
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      color: var(--cream);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      margin: 0;
+      border: 0;
+      background: none;
+      cursor: pointer;
+    }
+
+    button:focus-visible {
+      outline: 2px solid var(--ember);
+      outline-offset: 2px;
+    }
+
+    /* Full-bleed background stage */
+    #stage {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      background: var(--bg);
+      overflow: hidden;
+    }
+
+    #poster {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    #live {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      opacity: 0;
+      transition: opacity 0.75s ease;
+    }
+
+    #live.on {
+      opacity: 1;
+    }
+
+    /* Subtle top edge scrim only, keeping bottom toolbars and 95%+ of the canvas clean */
+    #scrim {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 112px;
+      pointer-events: none;
+      z-index: 10;
+      background: linear-gradient(180deg, rgba(14, 18, 10, 0.44), transparent);
+    }
+
+    /* Top-left compact brand badge */
+    #brand {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top));
+      left: max(14px, env(safe-area-inset-left));
+      z-index: 20;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      pointer-events: auto;
+      user-select: none;
+    }
+
+    .brand-icon {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .brand-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      line-height: 1.15;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+      color: var(--cream);
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--soft);
+      white-space: nowrap;
+    }
+
+    .ember-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ember);
+      box-shadow: 0 0 8px rgba(255, 176, 86, 0.85);
+      animation: emberPulse 3.2s ease-in-out infinite;
+    }
+
+    @keyframes emberPulse {
+      0%, 100% { opacity: 0.7; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.1); }
+    }
+
+    /* Top-right corner randomizer & version picker */
+    #corner {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top));
+      right: max(14px, env(safe-area-inset-right));
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    #switcher {
+      display: inline-flex;
+      align-items: stretch;
+      min-height: 44px;
+      border-radius: 999px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      overflow: hidden;
+    }
+
+    #switcher button {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 0 14px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--cream);
+      white-space: nowrap;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    #switcher button:hover {
+      background: rgba(245, 236, 215, 0.11);
+    }
+
+    #switcher button:active {
+      background: rgba(255, 176, 86, 0.2);
+    }
+
+    #btn-random {
+      border-right: 1px solid var(--border);
+    }
+
+    #btn-random svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      color: var(--ember);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #btn-random.spin svg {
+      transform: rotate(180deg);
+    }
+
+    #btn-menu[aria-expanded="true"] {
+      background: rgba(255, 176, 86, 0.16);
+      color: var(--ember);
+    }
+
+    .chev {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    #btn-menu[aria-expanded="true"] .chev {
+      transform: rotate(180deg);
+    }
+
+    /* Transparent backdrop so clicking over the iframe dismisses the dropdown */
+    #backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 15;
+      display: none;
+      background: transparent;
+    }
+
+    #backdrop.open {
+      display: block;
+    }
+
+    /* Dropdown menu */
+    #menu {
+      width: min(296px, calc(100vw - 28px));
+      padding: 8px;
+      border-radius: 16px;
+      background: var(--glass-strong);
+      border: 1px solid var(--border);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.56);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    #menu.open {
+      display: flex;
+    }
+
+    .menu-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 8px 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--soft);
+    }
+
+    .menu-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 8px;
+      border-radius: 10px;
+      text-align: left;
+      border: 1px solid transparent;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .menu-item:hover {
+      background: rgba(245, 236, 215, 0.09);
+    }
+
+    .menu-item[aria-checked="true"] {
+      background: var(--ember-dim);
+      border-color: var(--border-hover);
+    }
+
+    .menu-thumb {
+      width: 48px;
+      height: 30px;
+      border-radius: 6px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid rgba(245, 236, 215, 0.15);
+      background: #10150c;
+    }
+
+    .menu-meta {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      line-height: 1.25;
+    }
+
+    .menu-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--cream);
+    }
+
+    .menu-sub {
+      font-size: 11.5px;
+      color: var(--soft);
+    }
+
+    .menu-pip {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1.5px solid rgba(245, 236, 215, 0.3);
+    }
+
+    .menu-item[aria-checked="true"] .menu-pip {
+      background: var(--ember);
+      border-color: var(--ember);
+      box-shadow: 0 0 8px rgba(255, 176, 86, 0.75);
+    }
+
+    .menu-sep {
+      height: 1px;
+      margin: 4px 6px;
+      background: var(--border);
+    }
+
+    #menu-random {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 40px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--ember);
+      transition: filter 0.18s ease;
+    }
+
+    #menu-random:hover {
+      filter: brightness(1.06);
+    }
+
+    #menu-random svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 600px) {
+      #brand {
+        top: max(10px, env(safe-area-inset-top));
+        left: max(10px, env(safe-area-inset-left));
+        padding: 8px 11px;
+        gap: 8px;
+        border-radius: 12px;
+      }
+
+      .brand-icon {
+        width: 20px;
+        height: 20px;
+      }
+
+      .brand-title {
+        font-size: 13.5px;
+      }
+
+      .brand-sub {
+        font-size: 11px;
+      }
+
+      #corner {
+        top: max(10px, env(safe-area-inset-top));
+        right: max(10px, env(safe-area-inset-right));
+      }
+
+      #switcher button {
+        padding: 0 11px;
+        font-size: 12.5px;
+      }
+
+      #btn-random .rand-label {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #live,
+      #btn-random svg,
+      .chev,
+      .ember-dot {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main id="stage">
+    <img id="poster" alt="">
+  </main>
+
+  <div id="scrim" aria-hidden="true"></div>
+
+  <div id="brand" aria-label="Tenty Models — Coming soon">
+    <svg class="brand-icon" viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16 5 L28 26 H4 Z" fill="rgba(255, 176, 86, 0.12)" stroke="#f5ecd7" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M16 14 L21 26 H11 Z" fill="#ffb056"/>
+      <line x1="16" y1="5" x2="16" y2="26" stroke="#f5ecd7" stroke-opacity="0.35" stroke-width="1.2"/>
+    </svg>
+    <div class="brand-copy">
+      <span class="brand-title">Tenty Models</span>
+      <span class="brand-sub"><span class="ember-dot" aria-hidden="true"></span>Coming soon</span>
+    </div>
+  </div>
+
+  <div id="backdrop" aria-hidden="true"></div>
+
+  <div id="corner">
+    <div id="switcher" role="group" aria-label="Scene version controls">
+      <button id="btn-random" type="button" aria-label="Load a random other version" title="Switch to a random version (R)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="16 3 21 3 21 8"/>
+          <line x1="4" y1="20" x2="21" y2="3"/>
+          <polyline points="21 16 21 21 16 21"/>
+          <line x1="15" y1="15" x2="21" y2="21"/>
+          <line x1="4" y1="4" x2="9" y2="9"/>
+        </svg>
+        <span class="rand-label">Random</span>
+      </button>
+      <button id="btn-menu" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="menu" title="Choose a scene version">
+        <span id="current-label">Loading</span>
+        <svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="5 8 10 13 15 8"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="menu" role="menu" aria-label="Scene versions">
+      <div class="menu-head">
+        <span>Scene version</span>
+        <span>4 editions</span>
+      </div>
+      <div id="menu-list"></div>
+      <div class="menu-sep" role="separator"></div>
+      <button id="menu-random" type="button" role="menuitem">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="16 3 21 3 21 8"/>
+          <line x1="4" y1="20" x2="21" y2="3"/>
+          <polyline points="21 16 21 21 16 21"/>
+          <line x1="15" y1="15" x2="21" y2="21"/>
+          <line x1="4" y1="4" x2="9" y2="9"/>
+        </svg>
+        <span>Pick another at random</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = 'tenty_last_scene';
+      const VERSIONS = [
+        {
+          key: 'three',
+          name: 'Three.js 3D',
+          sub: 'Interactive 3D depth scene',
+          src: 'scenes/three/index.html',
+          poster: 'posters/three.jpg',
+          thumb: 'posters/three_small.jpg',
+          waitForReady: true
+        },
+        {
+          key: 'js',
+          name: 'JavaScript',
+          sub: 'Painted on Canvas 2D',
+          src: 'scenes/js/index.html',
+          poster: 'posters/js.jpg',
+          thumb: 'posters/js_small.jpg',
+          waitForReady: false
+        },
+        {
+          key: 'svg',
+          name: 'SVG',
+          sub: 'Animated vector paths',
+          src: 'scenes/svg/campsite.svg',
+          poster: 'posters/svg.jpg',
+          thumb: 'posters/svg_small.jpg',
+          waitForReady: false
+        },
+        {
+          key: 'css',
+          name: 'CSS',
+          sub: 'Pure HTML & CSS, no JS',
+          src: 'scenes/css/index.html',
+          poster: 'posters/css.jpg',
+          thumb: 'posters/css_small.jpg',
+          waitForReady: false
+        }
+      ];
+
+      const $ = sel => document.querySelector(sel);
+      const stage = $('#stage');
+      const poster = $('#poster');
+      const btnRandom = $('#btn-random');
+      const btnMenu = $('#btn-menu');
+      const currentLabel = $('#current-label');
+      const menu = $('#menu');
+      const menuList = $('#menu-list');
+      const menuRandom = $('#menu-random');
+      const backdrop = $('#backdrop');
+
+      let liveFrame = null;
+      let current = null;
+      let loadToken = 0;
+      let activeTimer = null;
+      let activePoll = null;
+      let spinTimer = null;
+
+      function randInt(n) {
+        if (n <= 1) return 0;
+        if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
+          const buf = new Uint32Array(1);
+          window.crypto.getRandomValues(buf);
+          return buf[0] % n;
+        }
+        return Math.floor(Math.random() * n);
+      }
+
+      function readStoredKey() {
+        try {
+          return sessionStorage.getItem(STORAGE_KEY);
+        } catch {
+          return null;
+        }
+      }
+
+      function writeStoredKey(key) {
+        try {
+          sessionStorage.setItem(STORAGE_KEY, key);
+        } catch {
+          /* Ignore storage restrictions in private browsing */
+        }
+      }
+
+      function findByKey(key) {
+        return VERSIONS.find(v => v.key === key) || null;
+      }
+
+      function pickInitial() {
+        const queryKey = new URLSearchParams(location.search).get('v');
+        const hashKey = location.hash ? location.hash.slice(1) : '';
+        const explicit = findByKey(queryKey) || findByKey(hashKey);
+        if (explicit) return explicit;
+
+        const lastKey = readStoredKey();
+        const pool = lastKey && findByKey(lastKey)
+          ? VERSIONS.filter(v => v.key !== lastKey)
+          : VERSIONS;
+        return pool[randInt(pool.length)];
+      }
+
+      function clearPendingLoad() {
+        if (activeTimer !== null) {
+          clearTimeout(activeTimer);
+          activeTimer = null;
+        }
+        if (activePoll !== null) {
+          clearInterval(activePoll);
+          activePoll = null;
+        }
+      }
+
+      function syncMenuState() {
+        if (!current) return;
+        currentLabel.textContent = current.name;
+        for (const item of menuList.children) {
+          item.setAttribute('aria-checked', String(item.dataset.key === current.key));
+        }
+      }
+
+      function setMenuOpen(open, returnFocus) {
+        menu.classList.toggle('open', open);
+        backdrop.classList.toggle('open', open);
+        btnMenu.setAttribute('aria-expanded', String(open));
+        if (!open && returnFocus) {
+          btnMenu.focus();
+        }
+      }
+
+      function clearUrlOverride() {
+        if (location.search || location.hash) {
+          const clean = location.pathname || './';
+          history.replaceState(null, '', clean);
+        }
+      }
+
+      function loadVersion(v) {
+        if (!v) return;
+        const token = ++loadToken;
+        clearPendingLoad();
+        current = v;
+        writeStoredKey(v.key);
+        syncMenuState();
+
+        poster.src = v.poster;
+        poster.alt = 'Campsite scene — ' + v.name;
+
+        if (liveFrame) {
+          liveFrame.remove();
+          liveFrame = null;
+        }
+
+        const frame = document.createElement('iframe');
+        frame.id = 'live';
+        frame.title = 'Tenty Models — ' + v.name + ' scene';
+        frame.setAttribute('allow', 'autoplay; fullscreen');
+
+        const reveal = () => {
+          if (token !== loadToken) return;
+          clearPendingLoad();
+          frame.classList.add('on');
+        };
+
+        frame.onload = () => {
+          if (token !== loadToken) return;
+          if (v.waitForReady) {
+            const checkReady = () => {
+              if (token !== loadToken) return false;
+              try {
+                if (frame.contentWindow && frame.contentWindow.ready) {
+                  reveal();
+                  return true;
+                }
+              } catch {
+                /* Cross-origin guard fallback */
+              }
+              return false;
+            };
+            if (!checkReady()) {
+              activePoll = setInterval(checkReady, 120);
+              activeTimer = setTimeout(reveal, 6000);
+            }
+          } else {
+            activeTimer = setTimeout(reveal, 180);
+          }
+        };
+
+        frame.src = v.src;
+        stage.appendChild(frame);
+        liveFrame = frame;
+      }
+
+      function pickRandomOther() {
+        const pool = current ? VERSIONS.filter(v => v.key !== current.key) : VERSIONS;
+        const next = pool[randInt(pool.length)];
+        clearUrlOverride();
+        setMenuOpen(false);
+        btnRandom.classList.add('spin');
+        if (spinTimer !== null) clearTimeout(spinTimer);
+        spinTimer = setTimeout(() => btnRandom.classList.remove('spin'), 360);
+        loadVersion(next);
+      }
+
+      /* Build dropdown version rows */
+      for (const v of VERSIONS) {
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.className = 'menu-item';
+        item.dataset.key = v.key;
+        item.setAttribute('role', 'menuitemradio');
+        item.setAttribute('aria-checked', 'false');
+
+        const thumb = document.createElement('img');
+        thumb.className = 'menu-thumb';
+        thumb.src = v.thumb;
+        thumb.alt = '';
+        thumb.loading = 'lazy';
+
+        const meta = document.createElement('span');
+        meta.className = 'menu-meta';
+        const title = document.createElement('span');
+        title.className = 'menu-name';
+        title.textContent = v.name;
+        const sub = document.createElement('span');
+        sub.className = 'menu-sub';
+        sub.textContent = v.sub;
+        meta.append(title, sub);
+
+        const pip = document.createElement('span');
+        pip.className = 'menu-pip';
+        pip.setAttribute('aria-hidden', 'true');
+
+        item.append(thumb, meta, pip);
+        item.addEventListener('click', () => {
+          clearUrlOverride();
+          setMenuOpen(false);
+          if (current !== v) loadVersion(v);
+        });
+        menuList.appendChild(item);
+      }
+
+      btnRandom.addEventListener('click', pickRandomOther);
+      menuRandom.addEventListener('click', pickRandomOther);
+      btnMenu.addEventListener('click', () => {
+        setMenuOpen(!menu.classList.contains('open'));
+      });
+      backdrop.addEventListener('click', () => setMenuOpen(false));
+
+      addEventListener('keydown', e => {
+        if (e.key === 'Escape' && menu.classList.contains('open')) {
+          setMenuOpen(false, true);
+          return;
+        }
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        const tag = e.target && e.target.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || (e.target && e.target.isContentEditable)) return;
+        if (e.key === 'r' || e.key === 'R') {
+          pickRandomOther();
+        }
+      });
+
+      addEventListener('hashchange', () => {
+        const key = location.hash ? location.hash.slice(1) : '';
+        const explicit = findByKey(key);
+        if (explicit && explicit !== current) {
+          loadVersion(explicit);
+        }
+      });
+
+      loadVersion(pickInitial());
+    })();
+  </script>
+</body>
+</html>
