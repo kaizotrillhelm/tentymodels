@@ -2,7 +2,7 @@
 
 Static pre-launch landing page for **Tenty Models** — off-grid, zero-rent, cryptographically verified local AI.
 
-Each visit loads one of four interactive, self-contained campsite hero editions at random (`Three.js 3D`, `JavaScript`, `SVG`, or `CSS`), paired with an interactive client-side device capability scanner, 6-sector use-case switcher, payback calculator, `TNT-1.0` envelope overview, open-core release map, and early private-compile intake.
+Each visit scans standard browser device and network hints locally (`0 B` external egress) to select an adaptive load tier (`Saver`, `Mobile / Light`, `Balanced`, or `Full Desktop`) so the hero paints immediately from its lightweight poster before loading a matching campsite edition (`Three.js 3D`, `JavaScript`, `SVG`, or `CSS`). All four editions remain selectable on demand via the corner switcher.
 
 ## Live URL
 

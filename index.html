@@ -1282,7 +1282,7 @@
     <div id="menu" role="menu" aria-label="Scene versions">
       <div class="menu-head">
         <span>Scene version</span>
-        <span>4 editions</span>
+        <span id="menu-profile-tag">Auto-tuned</span>
       </div>
       <div id="menu-list"></div>
       <div class="menu-sep" role="separator"></div>
@@ -1304,7 +1304,7 @@
        ================================================================ -->
   <section id="hero" aria-label="Tenty Models hero">
     <div id="stage">
-      <img id="poster" alt="">
+      <img id="poster" alt="" fetchpriority="high" decoding="async">
     </div>
     <div id="scrim-top" aria-hidden="true"></div>
     <div id="hero-fade" aria-hidden="true"></div>
@@ -1350,8 +1350,8 @@
 
         <div class="card">
           <div class="scan-bar">
-            <button id="btn-scan" type="button" class="btn btn-primary">Scan My Device Locally</button>
-            <span id="scan-status" class="tier-badge">Click to inspect WebGPU, WASM SIMD128, CPU threads, and OPFS quota.</span>
+            <button id="btn-scan" type="button" class="btn btn-primary">Re-Scan Device Locally</button>
+            <span id="scan-status" class="tier-badge">Auto-scanning browser specs on boot (0 B sent)…</span>
           </div>
 
           <div class="scan-grid" aria-live="polite">
@@ -1619,15 +1619,99 @@
       const STORAGE_KEY = 'tenty_last_scene';
       const WAITLIST_ENDPOINT = '';
       const WAITLIST_STORAGE_KEY = 'tenty_waitlist_joined';
-      const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-      const isMobile = isIOS || /Android|Mobile/i.test(navigator.userAgent);
+      const SIMD_PROBE_BYTES = new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 10, 1, 8, 0, 65, 0, 253, 15, 253, 98, 11]);
+
+      function detectDeviceProfile() {
+        const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection || null;
+        const saveData = Boolean(conn && conn.saveData);
+        const effectiveType = (conn && conn.effectiveType) || '';
+        const downlink = conn && typeof conn.downlink === 'number' ? conn.downlink : null;
+        const reducedMotion = Boolean(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+        const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        const isMobile = isIOS || /Android|Mobile/i.test(navigator.userAgent) ||
+          Boolean(window.matchMedia && matchMedia('(pointer: coarse)').matches && Math.min(screen.width || 1024, screen.height || 1024) <= 768);
+        const cores = navigator.hardwareConcurrency || 0;
+        const memGB = navigator.deviceMemory || 0;
+
+        let hasSimd = false;
+        try {
+          hasSimd = typeof WebAssembly === 'object' && typeof WebAssembly.validate === 'function' && WebAssembly.validate(SIMD_PROBE_BYTES);
+        } catch {
+          hasSimd = false;
+        }
+
+        let hasWebGL2 = false;
+        try {
+          const probe = document.createElement('canvas');
+          const gl = probe.getContext('webgl2');
+          if (gl) {
+            hasWebGL2 = true;
+            const ext = gl.getExtension('WEBGL_lose_context');
+            if (ext) ext.loseContext();
+          }
+        } catch {
+          hasWebGL2 = false;
+        }
+
+        let tier = 'high';
+        let label = 'Full Desktop';
+        let autoLoadLive = true;
+        let pool = ['three', 'js', 'svg', 'css'];
+        let threeQuality = '';
+        let jsFluid = true;
+
+        if (saveData || effectiveType === 'slow-2g' || effectiveType === '2g' || reducedMotion || (memGB > 0 && memGB <= 2)) {
+          tier = 'saver';
+          label = 'Saver · Instant Poster';
+          autoLoadLive = false;
+          pool = ['js', 'svg', 'css'];
+          threeQuality = 'potato';
+          jsFluid = false;
+        } else if (isIOS || isMobile || effectiveType === '3g' || (downlink !== null && downlink > 0 && downlink < 2.5) || (memGB > 0 && memGB <= 4) || (cores > 0 && cores <= 4)) {
+          tier = 'mobile-light';
+          label = isIOS ? 'iOS Fast' : 'Mobile / Light';
+          autoLoadLive = true;
+          pool = ['js', 'svg', 'css'];
+          threeQuality = isIOS ? 'potato' : 'low';
+          jsFluid = true;
+        } else if (!hasWebGL2 || (cores > 0 && cores < 8) || (memGB > 0 && memGB < 8)) {
+          tier = 'balanced';
+          label = 'Balanced';
+          autoLoadLive = true;
+          pool = hasWebGL2 ? ['three', 'js', 'svg', 'css'] : ['js', 'svg', 'css'];
+          threeQuality = 'low';
+          jsFluid = true;
+        }
+
+        return {
+          tier,
+          label,
+          autoLoadLive,
+          pool,
+          threeQuality,
+          jsFluid,
+          saveData,
+          effectiveType,
+          downlink,
+          reducedMotion,
+          isIOS,
+          isMobile,
+          cores,
+          memGB,
+          hasSimd,
+          hasWebGL2
+        };
+      }
+
+      const profile = detectDeviceProfile();
+      const poolSet = new Set(profile.pool);
 
       const VERSIONS = [
         {
           key: 'three',
           name: 'Three.js 3D',
-          sub: 'Interactive 3D depth scene',
-          src: isIOS ? 'scenes/three/index.html?q=potato' : isMobile ? 'scenes/three/index.html?q=low' : 'scenes/three/index.html',
+          sub: 'Interactive 3D · ~22 MB' + (poolSet.has('three') ? '' : ' · On demand'),
+          src: profile.threeQuality ? 'scenes/three/index.html?q=' + profile.threeQuality : 'scenes/three/index.html',
           kind: 'iframe',
           poster: 'posters/three.jpg',
           thumb: 'posters/three_small.jpg',
@@ -1636,8 +1720,8 @@
         {
           key: 'js',
           name: 'JavaScript',
-          sub: 'Painted on Canvas 2D',
-          src: 'scenes/js/index.html',
+          sub: 'Canvas 2D · ~2.1 MB',
+          src: profile.jsFluid ? 'scenes/js/index.html' : 'scenes/js/index.html?fluid=0',
           kind: 'iframe',
           poster: 'posters/js.jpg',
           thumb: 'posters/js_small.jpg',
@@ -1646,7 +1730,7 @@
         {
           key: 'svg',
           name: 'SVG',
-          sub: 'Animated vector paths',
+          sub: 'Vector paths · ~2.4 MB',
           src: 'scenes/svg/campsite.svg',
           kind: 'img',
           poster: 'posters/svg.jpg',
@@ -1656,7 +1740,7 @@
         {
           key: 'css',
           name: 'CSS',
-          sub: 'Pure HTML & CSS, no JS',
+          sub: 'Pure CSS · ~2.2 MB',
           src: 'scenes/css/index.html',
           kind: 'iframe',
           poster: 'posters/css.jpg',
@@ -1719,6 +1803,7 @@
       const btnMenu = $('#btn-menu');
       const currentLabel = $('#current-label');
       const menu = $('#menu');
+      const menuProfileTag = $('#menu-profile-tag');
       const menuList = $('#menu-list');
       const menuRandom = $('#menu-random');
       const backdrop = $('#backdrop');
@@ -1763,17 +1848,27 @@
         return VERSIONS.find(v => v.key === key) || null;
       }
 
-      function pickInitial() {
+      function getExplicitVersion() {
         const queryKey = new URLSearchParams(location.search).get('v');
         const hashKey = location.hash ? location.hash.slice(1) : '';
-        const explicit = findByKey(queryKey) || findByKey(hashKey);
-        if (explicit) return explicit;
+        return findByKey(queryKey) || findByKey(hashKey);
+      }
+
+      function pickPoolVersions(excludeKey) {
+        const allowed = VERSIONS.filter(v => poolSet.has(v.key) && v.key !== excludeKey);
+        if (allowed.length) return allowed;
+        const fallback = VERSIONS.filter(v => poolSet.has(v.key));
+        return fallback.length ? fallback : VERSIONS;
+      }
+
+      function pickInitial() {
+        const explicit = getExplicitVersion();
+        if (explicit) return { version: explicit, autoLoad: true };
+        if (!profile.autoLoadLive) return { version: null, autoLoad: false };
 
         const lastKey = readStoredKey();
-        const pool = lastKey && findByKey(lastKey)
-          ? VERSIONS.filter(v => v.key !== lastKey)
-          : VERSIONS;
-        return pool[randInt(pool.length)];
+        const pool = pickPoolVersions(lastKey && findByKey(lastKey) ? lastKey : null);
+        return { version: pool[randInt(pool.length)], autoLoad: true };
       }
 
       function clearPendingLoad() {
@@ -1784,10 +1879,10 @@
       }
 
       function syncMenuState() {
-        if (!current) return;
-        currentLabel.textContent = current.name;
+        menuProfileTag.textContent = 'Auto-tuned: ' + profile.label;
+        currentLabel.textContent = current ? current.name : 'Fast Poster';
         for (const item of menuList.children) {
-          item.setAttribute('aria-checked', String(item.dataset.key === current.key));
+          item.setAttribute('aria-checked', String(Boolean(current && item.dataset.key === current.key)));
         }
       }
 
@@ -1847,7 +1942,17 @@
         return true;
       }
 
-      function loadVersion(v) {
+      function showSaverPoster() {
+        clearPendingLoad();
+        teardownLive();
+        current = null;
+        syncMenuState();
+        poster.classList.remove('gone');
+        poster.src = 'posters/three.jpg';
+        poster.alt = 'Tenty Models campsite preview';
+      }
+
+      function loadVersion(v, isInitial) {
         if (!v) return;
         const token = ++loadToken;
         clearPendingLoad();
@@ -1927,7 +2032,11 @@
           liveEl = frame;
         };
 
-        if (hadPrev) {
+        if (isInitial) {
+          requestAnimationFrame(() => {
+            if (token === loadToken) mountTimer = setTimeout(mount, 120);
+          });
+        } else if (hadPrev) {
           mountTimer = setTimeout(mount, 60);
         } else {
           mount();
@@ -1935,14 +2044,14 @@
       }
 
       function pickRandomOther() {
-        const pool = current ? VERSIONS.filter(v => v.key !== current.key) : VERSIONS;
+        const pool = pickPoolVersions(current ? current.key : null);
         const next = pool[randInt(pool.length)];
         clearUrlOverride();
         setMenuOpen(false);
         btnRandom.classList.add('spin');
         if (spinTimer !== null) clearTimeout(spinTimer);
         spinTimer = setTimeout(() => btnRandom.classList.remove('spin'), 360);
-        loadVersion(next);
+        loadVersion(next, false);
       }
 
       for (const v of VERSIONS) {
@@ -1977,7 +2086,7 @@
         item.addEventListener('click', () => {
           clearUrlOverride();
           setMenuOpen(false);
-          if (current !== v) loadVersion(v);
+          if (current !== v) loadVersion(v, false);
         });
         menuList.appendChild(item);
       }
@@ -2007,8 +2116,24 @@
       addEventListener('hashchange', () => {
         const key = location.hash ? location.hash.slice(1) : '';
         const explicit = findByKey(key);
-        if (explicit && explicit !== current) loadVersion(explicit);
+        if (explicit && explicit !== current) loadVersion(explicit, false);
       });
+
+      if ('IntersectionObserver' in window) {
+        const heroObs = new IntersectionObserver(entries => {
+          const entry = entries[0];
+          if (!entry || !liveEl || liveEl.tagName !== 'IFRAME') return;
+          try {
+            const kern = liveEl.contentWindow && liveEl.contentWindow.camp && liveEl.contentWindow.camp.kernel;
+            if (!kern) return;
+            if (entry.isIntersecting && typeof kern.resume === 'function') kern.resume();
+            else if (!entry.isIntersecting && typeof kern.pause === 'function') kern.pause();
+          } catch {
+            /* Ignore cross-origin or uninitialized iframe */
+          }
+        }, { threshold: 0.05 });
+        heroObs.observe(hero);
+      }
 
       /* ==============================================================
          1. DEVICE CAPABILITY SCANNER (0 B External Egress)
@@ -2068,19 +2193,13 @@
         subWebgpu.textContent = gpuDetail;
 
         // 2. WASM SIMD128 probe
-        let hasSimd = false;
-        try {
-          hasSimd = typeof WebAssembly === 'object' && typeof WebAssembly.validate === 'function' &&
-            WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 10, 1, 8, 0, 65, 0, 253, 15, 253, 98, 11]));
-        } catch {
-          hasSimd = false;
-        }
+        const hasSimd = profile.hasSimd;
         valSimd.textContent = hasSimd ? 'Supported' : 'Scalar WASM';
         valSimd.classList.toggle('ok', hasSimd);
         subSimd.textContent = hasSimd ? '128-bit vector instructions active' : 'Standard scalar WebAssembly';
 
         // 3. CPU threads
-        const cores = navigator.hardwareConcurrency || 0;
+        const cores = profile.cores;
         valCores.textContent = cores ? cores + ' threads' : 'Undisclosed';
         valCores.classList.toggle('ok', cores >= 4);
         subCores.textContent = cores >= 8 ? 'Multi-core workstation / mobile' : cores ? 'Lightweight edge CPU' : 'Browser privacy cap';
@@ -2119,9 +2238,13 @@
         } else if (cores >= 4 && hasSimd) {
           suggested = 'Browser Edge Cartridge (WASM SIMD128)';
         }
-        valTier.textContent = suggested;
-        lastScanSummary = `Hardware profile: WebGPU=${gpuText} (${gpuDetail}), SIMD128=${hasSimd ? 'Yes' : 'No'}, Threads=${cores || 'unknown'}, OPFS=${valOpfs.textContent} -> Suggested: ${suggested}`;
-        scanStatus.textContent = 'Local probe complete · 0 B transmitted.';
+        valTier.textContent = suggested + ' · Adaptive Load: ' + profile.label;
+        const netBits = [];
+        if (profile.effectiveType) netBits.push(profile.effectiveType);
+        if (profile.saveData) netBits.push('Data Saver');
+        const netSummary = netBits.length ? ' · Net: ' + netBits.join(', ') : '';
+        lastScanSummary = `Hardware profile: WebGPU=${gpuText} (${gpuDetail}), SIMD128=${hasSimd ? 'Yes' : 'No'}, Threads=${cores || 'unknown'}, OPFS=${valOpfs.textContent}, Mode=${profile.label} -> Suggested: ${suggested}`;
+        scanStatus.textContent = 'Auto-tuned for ' + profile.label + netSummary + ' · 0 B sent.';
         verifyZeroThirdPartyEgress();
         btnScan.disabled = false;
       }
@@ -2359,7 +2482,13 @@
       });
 
       verifyZeroThirdPartyEgress();
-      loadVersion(pickInitial());
+      const initialPick = pickInitial();
+      if (initialPick.autoLoad && initialPick.version) {
+        loadVersion(initialPick.version, true);
+      } else {
+        showSaverPoster();
+      }
+      setTimeout(() => runDeviceScan(), 180);
     })();
   </script>
 </body>
