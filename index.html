@@ -116,7 +116,7 @@
       position: fixed;
       top: max(14px, env(safe-area-inset-top));
       left: max(14px, env(safe-area-inset-left));
-      z-index: 20;
+      z-index: 12;
       display: inline-flex;
       align-items: center;
       gap: 10px;
@@ -175,6 +175,192 @@
     @keyframes emberPulse {
       0%, 100% { opacity: 0.7; transform: scale(0.92); }
       50% { opacity: 1; transform: scale(1.1); }
+    }
+
+    /* Pre-launch call to action & email sign-up */
+    #cta {
+      position: fixed;
+      left: max(16px, env(safe-area-inset-left));
+      bottom: max(76px, calc(env(safe-area-inset-bottom) + 64px));
+      z-index: 12;
+      width: min(368px, calc(100vw - 32px));
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    #cta[hidden],
+    #cta-reopen[hidden] {
+      display: none;
+    }
+
+    .cta-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .cta-eyebrow {
+      font-size: 11px;
+      font-weight: 650;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ember);
+    }
+
+    #cta-close {
+      width: 30px;
+      height: 30px;
+      margin: -6px -6px 0 0;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      line-height: 1;
+      color: var(--soft);
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    #cta-close:hover {
+      background: rgba(245, 236, 215, 0.12);
+      color: var(--cream);
+    }
+
+    .cta-title {
+      margin: 0 0 4px;
+      font-size: 17px;
+      font-weight: 650;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      color: var(--cream);
+    }
+
+    .cta-desc {
+      margin: 0 0 12px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--soft);
+    }
+
+    .cta-hp {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    #cta-email {
+      flex: 1;
+      min-height: 44px;
+      padding: 0 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(12, 16, 9, 0.72);
+      color: var(--cream);
+      font-family: inherit;
+      font-size: 16px;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    #cta-email::placeholder {
+      color: rgba(201, 195, 168, 0.62);
+    }
+
+    #cta-email:focus-visible {
+      outline: none;
+      border-color: var(--ember);
+      background: rgba(12, 16, 9, 0.9);
+    }
+
+    #cta-email:disabled {
+      opacity: 0.7;
+      cursor: default;
+    }
+
+    #cta-submit {
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 10px;
+      background: var(--ember);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 650;
+      white-space: nowrap;
+      transition: filter 0.18s ease, opacity 0.18s ease;
+    }
+
+    #cta-submit:hover:not(:disabled) {
+      filter: brightness(1.06);
+    }
+
+    #cta-submit:disabled {
+      opacity: 0.75;
+      cursor: default;
+    }
+
+    .cta-note {
+      margin: 8px 0 0;
+      font-size: 12.5px;
+      line-height: 1.35;
+      color: var(--soft);
+    }
+
+    .cta-note.ok {
+      color: #9ee6b8;
+    }
+
+    .cta-note.err {
+      color: #ff9b8a;
+    }
+
+    #cta-reopen {
+      position: fixed;
+      left: max(14px, env(safe-area-inset-left));
+      bottom: max(76px, calc(env(safe-area-inset-bottom) + 64px));
+      z-index: 12;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      color: var(--cream);
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    #cta-reopen:hover {
+      background: rgba(245, 236, 215, 0.12);
+      border-color: var(--border-hover);
+    }
+
+    #cta-reopen svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      color: var(--ember);
     }
 
     /* Top-right corner randomizer & version picker */
@@ -432,9 +618,36 @@
       }
     }
 
+    @media (max-width: 680px) {
+      #cta {
+        left: max(12px, env(safe-area-inset-left));
+        right: max(12px, env(safe-area-inset-right));
+        bottom: max(108px, calc(env(safe-area-inset-bottom) + 98px));
+        width: auto;
+        padding: 14px 15px;
+      }
+
+      #cta-reopen {
+        left: max(12px, env(safe-area-inset-left));
+        bottom: max(108px, calc(env(safe-area-inset-bottom) + 98px));
+      }
+    }
+
+    @media (max-width: 380px) {
+      .cta-row {
+        flex-direction: column;
+      }
+
+      #cta-submit {
+        width: 100%;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       #poster,
       #live,
+      #cta,
+      #cta-reopen,
       #btn-random svg,
       .chev,
       .ember-dot {
@@ -462,6 +675,31 @@
       <span class="brand-sub"><span class="ember-dot" aria-hidden="true"></span>Coming soon</span>
     </div>
   </div>
+
+  <aside id="cta" aria-label="Launch updates">
+    <div class="cta-top">
+      <span class="cta-eyebrow">Early access</span>
+      <button id="cta-close" type="button" aria-label="Hide sign-up box" title="Hide">×</button>
+    </div>
+    <h2 class="cta-title">Something small is warming up.</h2>
+    <p class="cta-desc">Leave your email for first word when camp opens.</p>
+    <form id="cta-form" novalidate data-endpoint="">
+      <input class="cta-hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="cta-row">
+        <input id="cta-email" type="email" name="email" required autocomplete="email" inputmode="email" placeholder="you@domain.com" aria-label="Email address">
+        <button id="cta-submit" type="submit">Notify me</button>
+      </div>
+    </form>
+    <p id="cta-msg" class="cta-note" role="status" aria-live="polite">No spam. One note when we launch.</p>
+  </aside>
+
+  <button id="cta-reopen" type="button" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="2" y="4" width="20" height="16" rx="2"/>
+      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+    </svg>
+    <span>Get notified</span>
+  </button>
 
   <div id="backdrop" aria-hidden="true"></div>
 
@@ -508,6 +746,8 @@
   <script>
     (() => {
       const STORAGE_KEY = 'tenty_last_scene';
+      const WAITLIST_ENDPOINT = '';
+      const WAITLIST_STORAGE_KEY = 'tenty_waitlist_joined';
       const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
       const isMobile = isIOS || /Android|Mobile/i.test(navigator.userAgent);
       const VERSIONS = [
@@ -563,6 +803,13 @@
       const menuList = $('#menu-list');
       const menuRandom = $('#menu-random');
       const backdrop = $('#backdrop');
+      const cta = $('#cta');
+      const ctaClose = $('#cta-close');
+      const ctaReopen = $('#cta-reopen');
+      const ctaForm = $('#cta-form');
+      const ctaEmail = $('#cta-email');
+      const ctaSubmit = $('#cta-submit');
+      const ctaMsg = $('#cta-msg');
 
       let liveEl = null;
       let current = null;
@@ -865,6 +1112,98 @@
         const explicit = findByKey(key);
         if (explicit && explicit !== current) {
           loadVersion(explicit);
+        }
+      });
+
+      function setCtaStatus(text, tone) {
+        ctaMsg.textContent = text;
+        ctaMsg.classList.remove('ok', 'err');
+        if (tone) ctaMsg.classList.add(tone);
+      }
+
+      function markJoined() {
+        ctaEmail.disabled = true;
+        ctaSubmit.disabled = true;
+        ctaSubmit.textContent = 'Joined';
+        setCtaStatus("You're on the list. We'll write when camp opens.", 'ok');
+      }
+
+      try {
+        if (localStorage.getItem(WAITLIST_STORAGE_KEY)) {
+          markJoined();
+        }
+      } catch {
+        /* Ignore storage restrictions */
+      }
+
+      ctaClose.addEventListener('click', () => {
+        cta.hidden = true;
+        ctaReopen.hidden = false;
+        ctaReopen.focus();
+      });
+
+      ctaReopen.addEventListener('click', () => {
+        ctaReopen.hidden = true;
+        cta.hidden = false;
+        if (!ctaEmail.disabled) {
+          ctaEmail.focus();
+        } else {
+          ctaClose.focus();
+        }
+      });
+
+      ctaForm.addEventListener('submit', async e => {
+        e.preventDefault();
+        const hp = ctaForm.querySelector('input[name="_gotcha"]');
+        if (hp && hp.value) return;
+
+        const email = ctaEmail.value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          setCtaStatus('Please enter a valid email address.', 'err');
+          ctaEmail.focus();
+          return;
+        }
+
+        const endpoint = (ctaForm.dataset.endpoint || WAITLIST_ENDPOINT || '').trim();
+        if (!endpoint) {
+          try {
+            localStorage.setItem(WAITLIST_STORAGE_KEY, email);
+          } catch {
+            /* Ignore storage restrictions */
+          }
+          markJoined();
+          return;
+        }
+
+        ctaSubmit.disabled = true;
+        ctaSubmit.textContent = 'Joining…';
+        setCtaStatus('Adding you to the list…', '');
+
+        try {
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+              email,
+              source: 'tentymodels',
+              edition: current ? current.key : ''
+            })
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          try {
+            localStorage.setItem(WAITLIST_STORAGE_KEY, email);
+          } catch {
+            /* Ignore storage restrictions */
+          }
+          ctaEmail.value = '';
+          markJoined();
+        } catch {
+          ctaSubmit.disabled = false;
+          ctaSubmit.textContent = 'Notify me';
+          setCtaStatus("Couldn't reach the list right now. Please try again.", 'err');
         }
       });
 
