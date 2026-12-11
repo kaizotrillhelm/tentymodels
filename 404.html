@@ -4,7 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tenty Models</title>
-  <meta http-equiv="refresh" content="0;url=./">
   <style>
     html, body {
       margin: 0;
@@ -22,10 +21,12 @@
     }
   </style>
   <script>
-    location.replace('./');
+    if (!location.pathname.endsWith('/tentymodels/') && location.pathname !== '/') {
+      location.replace('./');
+    }
   </script>
 </head>
 <body>
-  <p>Returning to <a href="./">tentymodels.com</a>…</p>
+  <p>Returning to <a href="./">Tenty Models</a>…</p>
 </body>
 </html>

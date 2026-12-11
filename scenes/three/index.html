@@ -122659,6 +122659,7 @@ const FILES = [
 	"firewood.webp",
 	"tent.webp"
 ];
+const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
 const k = createKernel({
 	bud: {
 		id: "campsite",
@@ -122681,7 +122682,7 @@ const k = createKernel({
 		near: .05,
 		far: 90
 	},
-	params: { frame: { samples: 4 } }
+	params: { frame: { samples: isIOS ? 0 : 4 } }
 });
 const R = k.renderer;
 const F = k.f.frame;
@@ -122702,7 +122703,7 @@ const S = {
 	start: 0
 };
 async function load(tell) {
-	const D = {}, inside = window.CAMP_DATA, small = ["potato", "low"].includes(tier());
+	const D = {}, inside = window.CAMP_DATA, small = ["potato", "low"].includes(tier()) || isIOS;
 	let done = 0, total = 0, sizes = {};
 	const say = () => tell(total ? done / total : 0);
 	const read = async (n) => {
@@ -122731,27 +122732,41 @@ async function load(tell) {
 		}
 		return out.buffer;
 	};
-	await Promise.all(FILES.map(async (n) => {
-		const b = await read(n);
-		if (n.endsWith(".json")) D[n] = JSON.parse(new TextDecoder().decode(b));
-		else if (/\.(webp|png)$/.test(n)) {
-			const blob = new Blob([b], { type: n.endsWith("png") ? "image/png" : "image/webp" }), opt = {
-				premultiplyAlpha: "none",
-				colorSpaceConversion: "none"
-			};
-			let im = await createImageBitmap(blob, opt);
-			if (small && im.width > 1024) {
-				const w = im.width >> 1, h = im.height >> 1;
-				im.close();
-				im = await createImageBitmap(blob, Object.assign({
-					resizeWidth: w,
-					resizeHeight: h,
-					resizeQuality: "high"
-				}, opt));
-			}
-			D[n] = im;
-		} else D[n] = b;
-	}));
+	const limit = small ? 2 : 6;
+	let idx = 0;
+	const worker = async () => {
+		while (idx < FILES.length) {
+			const n = FILES[idx++];
+			const b = await read(n);
+			if (n.endsWith(".json")) D[n] = JSON.parse(new TextDecoder().decode(b));
+			else if (/\.(webp|png)$/.test(n)) {
+				const blob = new Blob([b], { type: n.endsWith("png") ? "image/png" : "image/webp" }), opt = {
+					premultiplyAlpha: "none",
+					colorSpaceConversion: "none"
+				};
+				let im = await createImageBitmap(blob, opt);
+				if (isIOS && im.width > 768) {
+					const w = 768, h = Math.max(1, Math.round(im.height * 768 / im.width));
+					im.close();
+					im = await createImageBitmap(blob, Object.assign({
+						resizeWidth: w,
+						resizeHeight: h,
+						resizeQuality: "high"
+					}, opt));
+				} else if (small && im.width > 1024) {
+					const w = im.width >> 1, h = im.height >> 1;
+					im.close();
+					im = await createImageBitmap(blob, Object.assign({
+						resizeWidth: w,
+						resizeHeight: h,
+						resizeQuality: "high"
+					}, opt));
+				}
+				D[n] = im;
+			} else D[n] = b;
+		}
+	};
+	await Promise.all(Array.from({ length: limit }, worker));
 	return D;
 }
 const wob = (t, a) => Math.sin(t * 1.9 + a) * .45 + Math.sin(t * 4.3 + a * 2.3) * .3 + Math.sin(t * 9.7 + a * 5.1) * .17 + Math.sin(t * 17.3 + a * 3.7) * .08;
@@ -123023,6 +123038,7 @@ async function begin() {
 		tier: tier(),
 		random
 	});
+	for (const key of Object.keys(D)) delete D[key];
 	rays = createRays(F);
 	rig = new Rig(k.camera, camp.camera);
 	const fit = () => {
