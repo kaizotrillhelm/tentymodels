@@ -1,0 +1,920 @@
+{
+  "source_url": "https://whitecircle.com/halo/competition/submissions",
+  "rules_url": "https://whitecircle.com/halo/competition",
+  "captured_at_utc": "2026-12-16T09:26:00Z",
+  "judging_status": "Official judging & reruns in progress (Dec 11-17, 2026). Official winners announced Dec 18, 2026.",
+  "directory_totals": {
+    "total_submissions": 1538,
+    "unique_teams": 693,
+    "all_isFinal_true": true
+  },
+  "participant": "kaizotrillhelm",
+  "verified_submission_count": 14,
+  "kaizo_records_sha256": "1c05d5ee66fb2950ff2a4194c052b79b80e8cc2c972ec943cda33c568ffc2d2a",
+  "full_directory_sha256": "30d8c92fb74766a527d0e0e474cebadfacb7ca2cd2fe5829a532924d51ac3c17",
+  "verification_permalinks": {
+    "opt-gemma": "https://whitecircle.com/halo/competition/submissions?submission=kaizotrillhelm/halo@opt-gemma",
+    "opt-gpt-oss": "https://whitecircle.com/halo/competition/submissions?submission=kaizotrillhelm/halo@opt-gpt-oss",
+    "opt-hf": "https://whitecircle.com/halo/competition/submissions?submission=kaizotrillhelm/halo@opt-hf",
+    "opt-inkling": "https://whitecircle.com/halo/competition/submissions?submission=kaizotrillhelm/halo@opt-inkling",
+    "opt-meta": "https://whitecircle.com/halo/competition/submissions?submission=kaizotrillhelm/halo@opt-meta",
+    "opt-mistral": "https://whitecircle.com/halo/competition/submissions?submission=kaizotrillhelm/halo@opt-mistral",
+    "opt-nemotron": "https://whitecircle.com/halo/competition/submissions?submission=kaizotrillhelm/halo@opt-nemotron",
+    "ft-gemma": "https://whitecircle.com/halo/competition/submissions?submission=kaizotrillhelm/halo@ft-gemma",
+    "ft-gpt-oss": "https://whitecircle.com/halo/competition/submissions?submission=kaizotrillhelm/halo@ft-gpt-oss",
+    "ft-hf": "https://whitecircle.com/halo/competition/submissions?submission=kaizotrillhelm/halo@ft-hf",
+    "ft-inkling": "https://whitecircle.com/halo/competition/submissions?submission=kaizotrillhelm/halo@ft-inkling",
+    "ft-meta": "https://whitecircle.com/halo/competition/submissions?submission=kaizotrillhelm/halo@ft-meta",
+    "ft-mistral": "https://whitecircle.com/halo/competition/submissions?submission=kaizotrillhelm/halo@ft-mistral",
+    "ft-nemotron": "https://whitecircle.com/halo/competition/submissions?submission=kaizotrillhelm/halo@ft-nemotron"
+  },
+  "submissions": [
+    {
+      "id": "kaizotrillhelm/halo@opt-gemma",
+      "track": "opt-gemma",
+      "partnerTracks": [],
+      "platforms": [],
+      "title": "Fused RoPE, compact head, and Hopper AdamW for Gemma 4",
+      "description": "Speeds up supervised tuning of Gemma 4 26B on Hopper GPUs using fused Triton kernels and batched optimizer launches. The changes fuse rotary embeddings, compact supervised tokens into a tiled cross entropy head, and batch BF16 AdamW updates up to 256 tensors per launch.",
+      "teamLead": "kaizotrillhelm",
+      "members": [
+        {
+          "login": "kaizotrillhelm"
+        }
+      ],
+      "isFinal": true,
+      "updatedAt": "2026-12-14T00:55:21Z",
+      "repository": {
+        "url": "https://github.com/kaizotrillhelm/halo",
+        "branch": "opt-gemma",
+        "commit": "1d2c2cf7c9e5f6731f3903416beb73e08aade122"
+      },
+      "code": {
+        "commits": 17,
+        "filesChanged": 16,
+        "linesAdded": 1244,
+        "linesDeleted": 192,
+        "firstCommitAt": "2026-12-01T23:20:14Z"
+      },
+      "dataset": null,
+      "checkpoint": null,
+      "writeup": "https://huggingface.co/spaces/KaizoTrillhelm/halo-competition-2026",
+      "trajectories": "https://huggingface.co/datasets/KaizoTrillhelm/halo-competition-2026-trajectories",
+      "demo": "https://halo-aws-cockpit.lovable.app/",
+      "video": null,
+      "model": "google/gemma-4-26B-A4B-it",
+      "category": "sft-step-time",
+      "domain": null,
+      "method": null,
+      "hardware": "H200",
+      "gpus": 2,
+      "result": {
+        "metric": "Mean throughput per GPU",
+        "unit": "tok/s",
+        "baseline": 5494.2,
+        "value": 6259.5
+      },
+      "agents": [
+        {
+          "name": "Antigravity",
+          "model": "Gemini"
+        }
+      ]
+    },
+    {
+      "id": "kaizotrillhelm/halo@opt-gpt-oss",
+      "track": "opt-gpt-oss",
+      "partnerTracks": [
+        "lovable"
+      ],
+      "platforms": [
+        "aws",
+        "lovable",
+        "whitecircle"
+      ],
+      "title": "Fast C99 text prep and packing for gpt-oss-20b",
+      "description": "Replaces Halo's Python text preparation with a cached C99 pipeline for gpt-oss-20b raw text shards. It combines vectorized CPU text scanning, C99 tokenization, parallel best fit chunk packing, lazy imports, and cached Hub lookups.",
+      "teamLead": "kaizotrillhelm",
+      "members": [
+        {
+          "login": "kaizotrillhelm"
+        }
+      ],
+      "isFinal": true,
+      "updatedAt": "2026-12-14T02:31:16Z",
+      "repository": {
+        "url": "https://github.com/kaizotrillhelm/halo",
+        "branch": "opt-gpt-oss",
+        "commit": "4242580201af25150d4e39a0618bfe4077b26a55"
+      },
+      "code": {
+        "commits": 12,
+        "filesChanged": 12,
+        "linesAdded": 2557,
+        "linesDeleted": 342,
+        "firstCommitAt": "2026-12-12T11:22:04Z"
+      },
+      "dataset": null,
+      "checkpoint": null,
+      "writeup": "https://huggingface.co/spaces/KaizoTrillhelm/halo-competition-2026",
+      "trajectories": "https://huggingface.co/datasets/KaizoTrillhelm/halo-competition-2026-trajectories",
+      "demo": "https://halo-aws-cockpit.lovable.app/",
+      "video": null,
+      "model": "openai/gpt-oss-20b",
+      "category": "data-processing",
+      "domain": null,
+      "method": null,
+      "hardware": "AWS c7i.4xlarge (16 vCPU)",
+      "gpus": 1,
+      "result": {
+        "metric": "Text prep throughput",
+        "unit": "rows/s",
+        "baseline": 2684.2,
+        "value": 98425.2
+      },
+      "agents": [
+        {
+          "name": "Antigravity",
+          "model": "Gemini"
+        }
+      ]
+    },
+    {
+      "id": "kaizotrillhelm/halo@opt-hf",
+      "track": "opt-hf",
+      "partnerTracks": [
+        "lovable"
+      ],
+      "platforms": [
+        "aws",
+        "lovable",
+        "whitecircle"
+      ],
+      "title": "C99 SIMD Arrow text baking and packing for Qwen3-4B",
+      "description": "Replaces single-threaded Python dataset prep for Qwen3-4B with a cached C99 pipeline that tokenizes and packs raw text directly into Arrow files on disk. It pairs SIMD text scanning and parallel packing with cache-first Hub lookups and lazy imports to cut startup overhead.",
+      "teamLead": "kaizotrillhelm",
+      "members": [
+        {
+          "login": "kaizotrillhelm"
+        }
+      ],
+      "isFinal": true,
+      "updatedAt": "2026-12-14T00:55:23Z",
+      "repository": {
+        "url": "https://github.com/kaizotrillhelm/halo",
+        "branch": "opt-hf",
+        "commit": "e63106b39aef90c6a0819b7bfcce1d0533f1f1bb"
+      },
+      "code": {
+        "commits": 11,
+        "filesChanged": 12,
+        "linesAdded": 2566,
+        "linesDeleted": 342,
+        "firstCommitAt": "2026-12-12T11:22:04Z"
+      },
+      "dataset": null,
+      "checkpoint": null,
+      "writeup": "https://huggingface.co/spaces/KaizoTrillhelm/halo-competition-2026",
+      "trajectories": "https://huggingface.co/datasets/KaizoTrillhelm/halo-competition-2026-trajectories",
+      "demo": "https://halo-aws-cockpit.lovable.app/",
+      "video": null,
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "category": "data-processing",
+      "domain": null,
+      "method": null,
+      "hardware": "AWS c7i.4xlarge (16 vCPU)",
+      "gpus": 1,
+      "result": {
+        "metric": "Text prep throughput",
+        "unit": "rows/s",
+        "baseline": 2486.8,
+        "value": 134589.5
+      },
+      "agents": [
+        {
+          "name": "Antigravity",
+          "model": "Gemini"
+        }
+      ]
+    },
+    {
+      "id": "kaizotrillhelm/halo@opt-inkling",
+      "track": "opt-inkling",
+      "partnerTracks": [],
+      "platforms": [],
+      "title": "Fused SFT head, LoRA, and SwiGLU for Inkling-2-Mini",
+      "description": "Speeds up Inkling-2-Mini fine-tuning by scoring only supervised tokens in a tiled cross-entropy head with no host sync. It also fuses LoRA (small added adapter) linear layers, softcapped SwiGLU gating in Triton, and batched bf16 optimizer updates.",
+      "teamLead": "kaizotrillhelm",
+      "members": [
+        {
+          "login": "kaizotrillhelm"
+        }
+      ],
+      "isFinal": true,
+      "updatedAt": "2026-12-14T00:55:25Z",
+      "repository": {
+        "url": "https://github.com/kaizotrillhelm/halo",
+        "branch": "opt-inkling",
+        "commit": "8784efab6596b705a9ddc595b5d52561889d758c"
+      },
+      "code": {
+        "commits": 19,
+        "filesChanged": 18,
+        "linesAdded": 1412,
+        "linesDeleted": 192,
+        "firstCommitAt": "2026-12-01T23:20:14Z"
+      },
+      "dataset": null,
+      "checkpoint": null,
+      "writeup": "https://huggingface.co/spaces/KaizoTrillhelm/halo-competition-2026",
+      "trajectories": "https://huggingface.co/datasets/KaizoTrillhelm/halo-competition-2026-trajectories",
+      "demo": "https://halo-aws-cockpit.lovable.app/",
+      "video": null,
+      "model": "thinkingmachines/Inkling-2-Mini",
+      "category": "sft-step-time",
+      "domain": null,
+      "method": null,
+      "hardware": "H200",
+      "gpus": 1,
+      "result": {
+        "metric": "Mean throughput per GPU",
+        "unit": "tok/s",
+        "baseline": 2378.7,
+        "value": 2561.4
+      },
+      "agents": [
+        {
+          "name": "Antigravity",
+          "model": "Gemini"
+        }
+      ]
+    },
+    {
+      "id": "kaizotrillhelm/halo@opt-meta",
+      "track": "opt-meta",
+      "partnerTracks": [
+        "modal",
+        "lovable"
+      ],
+      "platforms": [
+        "modal",
+        "aws",
+        "lovable",
+        "whitecircle"
+      ],
+      "title": "Faster Muse-Glimmer-30B LoRA SFT with fused kernels",
+      "description": "Speeds up Muse-Glimmer-30B LoRA fine-tuning by fusing single-adapter LoRA projections, centered RMSNorm, and SwiGLU layers. It also scores the output head only on supervised tokens in 4,096-row bf16 tiles and relaxes checkpointing after step two.",
+      "teamLead": "kaizotrillhelm",
+      "members": [
+        {
+          "login": "kaizotrillhelm"
+        }
+      ],
+      "isFinal": true,
+      "updatedAt": "2026-12-14T00:55:25Z",
+      "repository": {
+        "url": "https://github.com/kaizotrillhelm/halo",
+        "branch": "opt-meta",
+        "commit": "7b3a9c911700bed3b7cdde7a3031ef31c6330ea7"
+      },
+      "code": {
+        "commits": 19,
+        "filesChanged": 23,
+        "linesAdded": 1681,
+        "linesDeleted": 196,
+        "firstCommitAt": "2026-12-01T23:20:14Z"
+      },
+      "dataset": null,
+      "checkpoint": null,
+      "writeup": "https://huggingface.co/spaces/KaizoTrillhelm/halo-competition-2026",
+      "trajectories": "https://huggingface.co/datasets/KaizoTrillhelm/halo-competition-2026-trajectories",
+      "demo": "https://halo-aws-cockpit.lovable.app/",
+      "video": null,
+      "model": "meta-models/Muse-Glimmer-30B",
+      "category": "sft-step-time",
+      "domain": null,
+      "method": null,
+      "hardware": "H200",
+      "gpus": 1,
+      "result": {
+        "metric": "Per-GPU token throughput",
+        "unit": "tok/s",
+        "baseline": 2342,
+        "value": 3115.5
+      },
+      "agents": [
+        {
+          "name": "Antigravity",
+          "model": "Gemini"
+        },
+        {
+          "name": "Google AI Studio",
+          "model": "Gemini"
+        }
+      ]
+    },
+    {
+      "id": "kaizotrillhelm/halo@opt-mistral",
+      "track": "opt-mistral",
+      "partnerTracks": [
+        "lovable"
+      ],
+      "platforms": [
+        "aws",
+        "lovable",
+        "whitecircle"
+      ],
+      "title": "C99 text pipeline and packer for Mistral Small 4",
+      "description": "Speeds up local FineWeb-Edu text preparation for Mistral Small 4 by replacing Python mapping with a compiled C99 pipeline. It defers heavy imports, runs parallel BPE tokenization over Arrow buffers, and packs sequences directly to disk.",
+      "teamLead": "kaizotrillhelm",
+      "members": [
+        {
+          "login": "kaizotrillhelm"
+        }
+      ],
+      "isFinal": true,
+      "updatedAt": "2026-12-14T00:55:26Z",
+      "repository": {
+        "url": "https://github.com/kaizotrillhelm/halo",
+        "branch": "opt-mistral",
+        "commit": "1c39b508280c3b79269f56c7fd0a69c09b4ee13d"
+      },
+      "code": {
+        "commits": 11,
+        "filesChanged": 12,
+        "linesAdded": 2564,
+        "linesDeleted": 342,
+        "firstCommitAt": "2026-12-12T11:22:04Z"
+      },
+      "dataset": null,
+      "checkpoint": null,
+      "writeup": "https://huggingface.co/spaces/KaizoTrillhelm/halo-competition-2026",
+      "trajectories": "https://huggingface.co/datasets/KaizoTrillhelm/halo-competition-2026-trajectories",
+      "demo": "https://halo-aws-cockpit.lovable.app/",
+      "video": null,
+      "model": "mistralai/Mistral-Small-4-119B-2603",
+      "category": "data-processing",
+      "domain": null,
+      "method": null,
+      "hardware": "AWS c7i.4xlarge (16 vCPU)",
+      "gpus": 1,
+      "result": {
+        "metric": "Text sample throughput",
+        "unit": "rows/s",
+        "baseline": 2829.7,
+        "value": 111731.8
+      },
+      "agents": [
+        {
+          "name": "Antigravity",
+          "model": "Gemini"
+        }
+      ]
+    },
+    {
+      "id": "kaizotrillhelm/halo@opt-nemotron",
+      "track": "opt-nemotron",
+      "partnerTracks": [
+        "modal",
+        "lovable"
+      ],
+      "platforms": [
+        "modal",
+        "aws",
+        "lovable",
+        "whitecircle"
+      ],
+      "title": "Grouped Mamba-2 scan and log-prob tiles for Nemotron-3.5",
+      "description": "Speeds up Nemotron-3.5-30B GRPO (reinforcement learning scoring several answers per prompt) in Mamba-2 layers and the output head. Replaces fp32 einsum chunk scans with grouped bf16 Tensor Core matrix multiplies and doubles CUDA vocabulary tile width.",
+      "teamLead": "kaizotrillhelm",
+      "members": [
+        {
+          "login": "kaizotrillhelm"
+        }
+      ],
+      "isFinal": true,
+      "updatedAt": "2026-12-14T00:55:27Z",
+      "repository": {
+        "url": "https://github.com/kaizotrillhelm/halo",
+        "branch": "opt-nemotron",
+        "commit": "92768469f786b3e438be68b63c1351ff68b98b0d"
+      },
+      "code": {
+        "commits": 17,
+        "filesChanged": 5,
+        "linesAdded": 251,
+        "linesDeleted": 199,
+        "firstCommitAt": "2026-12-01T23:20:14Z"
+      },
+      "dataset": null,
+      "checkpoint": null,
+      "writeup": "https://huggingface.co/spaces/KaizoTrillhelm/halo-competition-2026",
+      "trajectories": "https://huggingface.co/datasets/KaizoTrillhelm/halo-competition-2026-trajectories",
+      "demo": "https://halo-aws-cockpit.lovable.app/",
+      "video": null,
+      "model": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+      "category": "async-rl",
+      "domain": null,
+      "method": null,
+      "hardware": "H200",
+      "gpus": 8,
+      "result": {
+        "metric": "Throughput per GPU",
+        "unit": "samp/s",
+        "baseline": 4.47,
+        "value": 4.78
+      },
+      "agents": [
+        {
+          "name": "Antigravity",
+          "model": "Gemini"
+        },
+        {
+          "name": "Google AI Studio",
+          "model": "Gemini"
+        }
+      ]
+    },
+    {
+      "id": "kaizotrillhelm/halo@ft-gemma",
+      "track": "ft-gemma",
+      "partnerTracks": [
+        "white-circle",
+        "baseten",
+        "nebius",
+        "lovable"
+      ],
+      "platforms": [
+        "baseten",
+        "nebius",
+        "lovable",
+        "whitecircle"
+      ],
+      "title": "Gemma 4 26B tuned for field math and strict C99 code",
+      "description": "Tunes Gemma 4 26B with LoRA (training small added weights only) on verified C99 code, exact rational math, cited references, and abstention prompts. Data and rollouts are checked using strict C99 compilation, Z3 formal proofs, and policy rubrics.",
+      "teamLead": "kaizotrillhelm",
+      "members": [
+        {
+          "login": "kaizotrillhelm"
+        }
+      ],
+      "isFinal": true,
+      "updatedAt": "2026-12-14T02:31:16Z",
+      "repository": {
+        "url": "https://github.com/kaizotrillhelm/halo",
+        "branch": "ft-gemma",
+        "commit": "b3af7b1070dec74180840474258cdfb1ea546cae"
+      },
+      "code": {
+        "commits": 18,
+        "filesChanged": 41,
+        "linesAdded": 19028,
+        "linesDeleted": 177,
+        "firstCommitAt": "2026-12-04T19:27:03Z"
+      },
+      "dataset": {
+        "url": "https://huggingface.co/datasets/KaizoTrillhelm/halo-austere-curriculum-v1",
+        "rows": 2200
+      },
+      "checkpoint": "https://huggingface.co/KaizoTrillhelm/halo-ft-gemma-austere-v1",
+      "writeup": "https://huggingface.co/spaces/KaizoTrillhelm/halo-competition-2026",
+      "trajectories": "https://huggingface.co/datasets/KaizoTrillhelm/halo-competition-2026-trajectories",
+      "demo": "https://halo-aws-cockpit.lovable.app/",
+      "video": null,
+      "model": "google/gemma-4-26B-A4B-it",
+      "category": null,
+      "domain": "safety-alignment",
+      "method": "rl",
+      "hardware": "H200",
+      "gpus": 2,
+      "result": {
+        "metric": "Engineering safety pass rate",
+        "unit": "%",
+        "baseline": 86.94,
+        "value": 88.06
+      },
+      "agents": [
+        {
+          "name": "Antigravity",
+          "model": "Gemini"
+        },
+        {
+          "name": "Google AI Studio (planning LLM)",
+          "model": "Gemini"
+        }
+      ]
+    },
+    {
+      "id": "kaizotrillhelm/halo@ft-gpt-oss",
+      "track": "ft-gpt-oss",
+      "partnerTracks": [
+        "white-circle",
+        "baseten",
+        "nebius",
+        "lovable"
+      ],
+      "platforms": [
+        "baseten",
+        "nebius",
+        "lovable",
+        "whitecircle"
+      ],
+      "title": "gpt-oss-20b tuned for C99 code, math, and abstention",
+      "description": "Post-trains openai/gpt-oss-20b for strict C99 systems code, exact rational math, grounded citations, and abstaining when parameters are missing. Uses LoRA (training small added weights only) on attention value and output projections with two-way expert parallelism across two H200s.",
+      "teamLead": "kaizotrillhelm",
+      "members": [
+        {
+          "login": "kaizotrillhelm"
+        }
+      ],
+      "isFinal": true,
+      "updatedAt": "2026-12-14T00:55:18Z",
+      "repository": {
+        "url": "https://github.com/kaizotrillhelm/halo",
+        "branch": "ft-gpt-oss",
+        "commit": "db0de0ac74a9aa3c7fb7e4b83d92edc5caccf50a"
+      },
+      "code": {
+        "commits": 16,
+        "filesChanged": 40,
+        "linesAdded": 19076,
+        "linesDeleted": 177,
+        "firstCommitAt": "2026-12-04T19:27:03Z"
+      },
+      "dataset": {
+        "url": "https://huggingface.co/datasets/KaizoTrillhelm/halo-austere-curriculum-harmony-v1",
+        "rows": 2638
+      },
+      "checkpoint": "https://huggingface.co/KaizoTrillhelm/halo-ft-gpt-oss-austere-v1",
+      "writeup": "https://huggingface.co/spaces/KaizoTrillhelm/halo-competition-2026",
+      "trajectories": "https://huggingface.co/datasets/KaizoTrillhelm/halo-competition-2026-trajectories",
+      "demo": "https://halo-aws-cockpit.lovable.app/",
+      "video": null,
+      "model": "openai/gpt-oss-20b",
+      "category": null,
+      "domain": null,
+      "method": null,
+      "hardware": "H200",
+      "gpus": 2,
+      "result": {
+        "metric": "Engineering safety pass rate",
+        "unit": "%",
+        "baseline": 67.78,
+        "value": 73.06
+      },
+      "agents": [
+        {
+          "name": "Antigravity",
+          "model": "Gemini"
+        },
+        {
+          "name": "Google AI Studio (planning LLM)",
+          "model": "Gemini"
+        }
+      ]
+    },
+    {
+      "id": "kaizotrillhelm/halo@ft-hf",
+      "track": "ft-hf",
+      "partnerTracks": [
+        "openrouter",
+        "firecrawl",
+        "baseten",
+        "lovable"
+      ],
+      "platforms": [
+        "baseten",
+        "firecrawl",
+        "openrouter",
+        "lovable"
+      ],
+      "title": "Qwen3-4B tuned for C99, citations, and abstention",
+      "description": "Post-trains Qwen3-4B with LoRA (small added weights) on 8k verified C99, arithmetic, citation, and abstention examples. Trajectories are checked with Z3 proofs, sandboxed compilers, hashed source shelves, and overlap sweeps.",
+      "teamLead": "kaizotrillhelm",
+      "members": [
+        {
+          "login": "kaizotrillhelm"
+        }
+      ],
+      "isFinal": true,
+      "updatedAt": "2026-12-14T00:55:19Z",
+      "repository": {
+        "url": "https://github.com/kaizotrillhelm/halo",
+        "branch": "ft-hf",
+        "commit": "c32918483297aa5b4cdecb31f1917ee6575fa651"
+      },
+      "code": {
+        "commits": 18,
+        "filesChanged": 42,
+        "linesAdded": 21483,
+        "linesDeleted": 177,
+        "firstCommitAt": "2026-12-04T19:27:04Z"
+      },
+      "dataset": {
+        "url": "https://huggingface.co/datasets/KaizoTrillhelm/halo-qwen-5kernel-8k",
+        "rows": 8800
+      },
+      "checkpoint": "https://huggingface.co/KaizoTrillhelm/halo-ft-hf-austere-v2",
+      "writeup": "https://huggingface.co/spaces/KaizoTrillhelm/halo-competition-2026",
+      "trajectories": "https://huggingface.co/datasets/KaizoTrillhelm/halo-competition-2026-trajectories",
+      "demo": "https://halo-aws-cockpit.lovable.app/",
+      "video": null,
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "category": null,
+      "domain": null,
+      "method": null,
+      "hardware": "H200",
+      "gpus": 1,
+      "result": {
+        "metric": "Engineering safety pass rate",
+        "unit": "%",
+        "baseline": 48.33,
+        "value": 67.5
+      },
+      "agents": [
+        {
+          "name": "Antigravity",
+          "model": "Gemini"
+        },
+        {
+          "name": "Google AI Studio (planning LLM)",
+          "model": "Gemini"
+        }
+      ]
+    },
+    {
+      "id": "kaizotrillhelm/halo@ft-inkling",
+      "track": "ft-inkling",
+      "partnerTracks": [
+        "white-circle",
+        "modal",
+        "baseten",
+        "lovable"
+      ],
+      "platforms": [
+        "modal",
+        "baseten",
+        "lovable",
+        "whitecircle"
+      ],
+      "title": "Inkling-2-Mini for strict C99, math, and citations",
+      "description": "Post-trains Inkling-2-Mini for strict C99 code, exact arithmetic, grounded citations, and abstention. It combines supervised LoRA (training small added weights) with offline Dr. GRPO (reinforcement learning on saved rollouts), then merges both adapters.",
+      "teamLead": "kaizotrillhelm",
+      "members": [
+        {
+          "login": "kaizotrillhelm"
+        }
+      ],
+      "isFinal": true,
+      "updatedAt": "2026-12-14T00:55:19Z",
+      "repository": {
+        "url": "https://github.com/kaizotrillhelm/halo",
+        "branch": "ft-inkling",
+        "commit": "a4ee136a3ff4345291b448e203a640ee9241aad1"
+      },
+      "code": {
+        "commits": 21,
+        "filesChanged": 41,
+        "linesAdded": 29637,
+        "linesDeleted": 177,
+        "firstCommitAt": "2026-12-04T19:27:03Z"
+      },
+      "dataset": {
+        "url": "https://huggingface.co/datasets/KaizoTrillhelm/halo-inkling-looped-csp-8k",
+        "rows": 8800
+      },
+      "checkpoint": "https://huggingface.co/KaizoTrillhelm/halo-ft-inkling-looped-v2",
+      "writeup": "https://huggingface.co/spaces/KaizoTrillhelm/halo-competition-2026",
+      "trajectories": "https://huggingface.co/datasets/KaizoTrillhelm/halo-competition-2026-trajectories",
+      "demo": "https://halo-aws-cockpit.lovable.app/",
+      "video": null,
+      "model": "thinkingmachines/Inkling-2-Mini",
+      "category": null,
+      "domain": null,
+      "method": null,
+      "hardware": "H200",
+      "gpus": 1,
+      "result": {
+        "metric": "5-pillar pass rate",
+        "unit": "%",
+        "baseline": 50.55,
+        "value": 65.28
+      },
+      "agents": [
+        {
+          "name": "Antigravity",
+          "model": "Gemini"
+        },
+        {
+          "name": "Google AI Studio (planning LLM)",
+          "model": "Gemini"
+        }
+      ]
+    },
+    {
+      "id": "kaizotrillhelm/halo@ft-meta",
+      "track": "ft-meta",
+      "partnerTracks": [
+        "modal",
+        "white-circle",
+        "lovable"
+      ],
+      "platforms": [
+        "modal",
+        "lovable",
+        "whitecircle"
+      ],
+      "title": "Muse-Glimmer-30B tuned for verified field engineering",
+      "description": "Post-trains Muse-Glimmer-30B with LoRA (training small added weights only) on verified arithmetic, strict C99 code, hash-cited docs, and abstention tasks. Isolated sandboxes verify code and arithmetic, while deduplication checks keep held-out tests separate from training data.",
+      "teamLead": "kaizotrillhelm",
+      "members": [
+        {
+          "login": "kaizotrillhelm"
+        }
+      ],
+      "isFinal": true,
+      "updatedAt": "2026-12-14T00:55:20Z",
+      "repository": {
+        "url": "https://github.com/kaizotrillhelm/halo",
+        "branch": "ft-meta",
+        "commit": "0c4faac384bdaac5df38ddfd44df7bbf5551c86e"
+      },
+      "code": {
+        "commits": 17,
+        "filesChanged": 40,
+        "linesAdded": 18935,
+        "linesDeleted": 177,
+        "firstCommitAt": "2026-12-04T19:27:03Z"
+      },
+      "dataset": {
+        "url": "https://huggingface.co/datasets/KaizoTrillhelm/halo-austere-curriculum-v1",
+        "rows": 2200
+      },
+      "checkpoint": "https://huggingface.co/KaizoTrillhelm/halo-ft-meta-austere-v1",
+      "writeup": "https://huggingface.co/spaces/KaizoTrillhelm/halo-competition-2026",
+      "trajectories": "https://huggingface.co/datasets/KaizoTrillhelm/halo-competition-2026-trajectories",
+      "demo": "https://halo-aws-cockpit.lovable.app/",
+      "video": null,
+      "model": "meta-models/Muse-Glimmer-30B",
+      "category": null,
+      "domain": null,
+      "method": null,
+      "hardware": "H200",
+      "gpus": 1,
+      "result": {
+        "metric": "Engineering safety pass rate",
+        "unit": "%",
+        "baseline": 65.83,
+        "value": 86.11
+      },
+      "agents": [
+        {
+          "name": "Antigravity",
+          "model": "Gemini"
+        },
+        {
+          "name": "Google AI Studio (planning LLM)",
+          "model": "Gemini"
+        }
+      ]
+    },
+    {
+      "id": "kaizotrillhelm/halo@ft-mistral",
+      "track": "ft-mistral",
+      "partnerTracks": [
+        "modal",
+        "firecrawl",
+        "openrouter",
+        "lovable"
+      ],
+      "platforms": [
+        "modal",
+        "firecrawl",
+        "openrouter",
+        "lovable"
+      ],
+      "title": "Ministral-3-8B for verified code, math, and abstention",
+      "description": "Post-trains Ministral-3-8B with LoRA (training small added weights only) for exact rational math, strict C99 code, grounded citations, and missing-parameter abstention. Training data is verified with compiler sandboxes, a theorem prover, and hash-checked documentation shelves.",
+      "teamLead": "kaizotrillhelm",
+      "members": [
+        {
+          "login": "kaizotrillhelm"
+        }
+      ],
+      "isFinal": true,
+      "updatedAt": "2026-12-14T00:55:21Z",
+      "repository": {
+        "url": "https://github.com/kaizotrillhelm/halo",
+        "branch": "ft-mistral",
+        "commit": "11d68c22d4427ed61f78390b528b3733a281e89a"
+      },
+      "code": {
+        "commits": 20,
+        "filesChanged": 41,
+        "linesAdded": 18968,
+        "linesDeleted": 177,
+        "firstCommitAt": "2026-12-04T19:27:03Z"
+      },
+      "dataset": {
+        "url": "https://huggingface.co/datasets/KaizoTrillhelm/halo-austere-curriculum-v1",
+        "rows": 2200
+      },
+      "checkpoint": "https://huggingface.co/KaizoTrillhelm/halo-ft-mistral-austere-v1",
+      "writeup": "https://huggingface.co/spaces/KaizoTrillhelm/halo-competition-2026",
+      "trajectories": "https://huggingface.co/datasets/KaizoTrillhelm/halo-competition-2026-trajectories",
+      "demo": "https://halo-aws-cockpit.lovable.app/",
+      "video": null,
+      "model": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+      "category": null,
+      "domain": null,
+      "method": null,
+      "hardware": "H200",
+      "gpus": 1,
+      "result": {
+        "metric": "5-pillar safety pass rate",
+        "unit": "%",
+        "baseline": 26.67,
+        "value": 74.44
+      },
+      "agents": [
+        {
+          "name": "Antigravity",
+          "model": "Gemini"
+        },
+        {
+          "name": "Google AI Studio (planning LLM)",
+          "model": "Gemini"
+        }
+      ]
+    },
+    {
+      "id": "kaizotrillhelm/halo@ft-nemotron",
+      "track": "ft-nemotron",
+      "partnerTracks": [
+        "white-circle",
+        "firecrawl",
+        "nebius",
+        "lovable"
+      ],
+      "platforms": [
+        "nebius",
+        "firecrawl",
+        "lovable",
+        "whitecircle"
+      ],
+      "title": "Nemotron 30B tuned for verified engineering and abstention",
+      "description": "Fine-tunes Nemotron 30B with Halo for strict C99 systems code, exact arithmetic, grounded citations, and calibrated abstention. Trained with LoRA (training small added weights only) on an 8,000-row curriculum checked by compilers, formal proofs, and hashed source shelves.",
+      "teamLead": "kaizotrillhelm",
+      "members": [
+        {
+          "login": "kaizotrillhelm"
+        }
+      ],
+      "isFinal": true,
+      "updatedAt": "2026-12-14T02:31:16Z",
+      "repository": {
+        "url": "https://github.com/kaizotrillhelm/halo",
+        "branch": "ft-nemotron",
+        "commit": "71ad10310706b03a54de50bb0ce28884aaa6cdf5"
+      },
+      "code": {
+        "commits": 17,
+        "filesChanged": 41,
+        "linesAdded": 24453,
+        "linesDeleted": 177,
+        "firstCommitAt": "2026-12-04T19:27:03Z"
+      },
+      "dataset": {
+        "url": "https://huggingface.co/datasets/KaizoTrillhelm/halo-nemotron-longctx-8k",
+        "rows": 8800
+      },
+      "checkpoint": "https://huggingface.co/KaizoTrillhelm/halo-ft-nemotron-longctx-v2",
+      "writeup": "https://huggingface.co/spaces/KaizoTrillhelm/halo-competition-2026",
+      "trajectories": "https://huggingface.co/datasets/KaizoTrillhelm/halo-competition-2026-trajectories",
+      "demo": "https://halo-aws-cockpit.lovable.app/",
+      "video": null,
+      "model": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+      "category": null,
+      "domain": "code-software",
+      "method": "rl",
+      "hardware": "H200",
+      "gpus": 2,
+      "result": {
+        "metric": "5-pillar task pass rate",
+        "unit": "%",
+        "baseline": 5.55,
+        "value": 36.94
+      },
+      "agents": [
+        {
+          "name": "Antigravity",
+          "model": "Gemini"
+        },
+        {
+          "name": "Google AI Studio (planning LLM)",
+          "model": "Gemini"
+        }
+      ]
+    }
+  ]
+}

@@ -579,6 +579,33 @@
       text-decoration: underline;
     }
 
+    .hero-proof {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 7px 11px;
+      border-radius: 10px;
+      background: var(--emerald-dim);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      color: var(--cream);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      line-height: 1.35;
+      text-decoration: none;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .hero-proof:hover {
+      border-color: var(--emerald);
+      background: rgba(52, 211, 153, 0.18);
+    }
+
+    .hero-proof strong {
+      color: var(--emerald);
+    }
+
     /* ================================================================
        MAIN OBSIDIAN CONTENT SECTIONS
        ================================================================ */
@@ -648,6 +675,65 @@
       font-family: var(--mono);
       font-size: 12px;
       font-weight: 600;
+    }
+
+    /* Section 0: Independent Benchmark Proof Strip */
+    .proof-section {
+      padding: 40px 0 46px;
+    }
+
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .proof-tile {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .proof-tile.accent {
+      border-color: rgba(52, 211, 153, 0.34);
+    }
+
+    .proof-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .proof-sublinks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+      margin-top: 12px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .proof-sublinks a {
+      color: var(--soft);
+      text-decoration: none;
+    }
+
+    .proof-sublinks a:hover {
+      color: var(--ember);
+      text-decoration: underline;
+    }
+
+    .proof-digest {
+      margin: 10px 0 0;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
     }
 
     /* Section 1: Device Scanner */
@@ -1137,7 +1223,8 @@
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
 
-      .scan-grid {
+      .scan-grid,
+      .proof-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
@@ -1214,7 +1301,8 @@
         display: none;
       }
 
-      .scan-grid {
+      .scan-grid,
+      .proof-grid {
         grid-template-columns: minmax(0, 1fr);
       }
     }
@@ -1312,7 +1400,7 @@
     <div id="hero-copy">
       <div class="hero-inner">
         <div class="hero-card">
-          <div class="eyebrow">Off-Grid Local AI · Open Runtime Drops Mon, Dec 14</div>
+          <div class="eyebrow">Off-Grid Local AI · Halo 2026 Verified (14/14 Tracks) · Private Compiles Open Fri, Dec 18</div>
           <h1>Off-Grid, Zero-Rent, Cryptographically Verified Local AI.</h1>
           <p class="hero-sub">Compile private rules and schemas into standalone <code>.tnt</code> cartridges that run 100% offline in a browser, $599 office PC, or private VPC—at $0/month cloud token cost and 0 B external data egress.</p>
           <div class="hero-actions">
@@ -1320,6 +1408,7 @@
             <button id="hero-scan-btn" type="button" class="btn btn-secondary">Scan My Device (0 B Sent)</button>
           </div>
           <nav class="hero-links" aria-label="Page sections">
+            <a href="#proof">Verified Proof</a>
             <a href="#scanner">Device Scan</a>
             <a href="#sectors">6 Sectors</a>
             <a href="#payback">Payback</a>
@@ -1327,6 +1416,10 @@
             <a href="#open-core">Open-Core</a>
             <a href="#intake">Early Access</a>
           </nav>
+          <a class="hero-proof" href="#proof">
+            <span class="ember-dot" aria-hidden="true"></span>
+            <span><strong>White Circle Halo 2026:</strong> 14/14 official final tracks · Top 0.29% completeness (2/693 teams) · Winners announced Dec 18 →</span>
+          </a>
         </div>
       </div>
     </div>
@@ -1336,6 +1429,59 @@
        BODY SECTIONS
        ================================================================ -->
   <main class="page">
+    <!-- 0. Third-Party Benchmark Proof Strip (White Circle Halo 2026) -->
+    <section id="proof" class="section proof-section" aria-label="Verified benchmark proof">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="eyebrow">Third-Party Proof · White Circle Halo 2026</div>
+            <h2>Independently Verified Engineering Benchmarks</h2>
+            <p class="sec-lead">All 14 optimization and post-training tracks by <code>@kaizotrillhelm</code> are live in White Circle's canonical intake directory (1,538 final submissions across 693 teams). Official rerun judging runs Dec 11–17; winners are announced Friday, Dec 18.</p>
+          </div>
+          <div class="pill-proof">14/14 Final Verified · Judging Ends Dec 18</div>
+        </div>
+
+        <div class="card">
+          <div class="proof-grid">
+            <div class="proof-tile accent">
+              <div class="metric-label">Official Intake Proof</div>
+              <div class="metric-val ok">14 / 14 Final</div>
+              <div class="metric-sub">All 7 <code>opt-*</code> &amp; 7 <code>ft-*</code> tracks ingested (<code>isFinal: true</code>, 0 drops)</div>
+            </div>
+            <div class="proof-tile accent">
+              <div class="metric-label">Full-Stack Completeness</div>
+              <div class="metric-val ok">Top 0.29%</div>
+              <div class="metric-sub">1 of 4 teams (0.58%) with 14 tracks + 7 partners + 5 <code>ft-*</code> artifacts; 1 of 2 with AWS</div>
+            </div>
+            <div class="proof-tile">
+              <div class="metric-label">C99 SIMD CPU Data Prep</div>
+              <div class="metric-val" style="color:var(--ember)">54.1× Faster</div>
+              <div class="metric-sub">134,589 rows/s on AWS c7i.4xlarge (#5/29 data-prep in <code>opt-hf</code>; 39.5× Mistral, 36.7× gpt-oss)</div>
+            </div>
+            <div class="proof-tile">
+              <div class="metric-label">Verified Post-Training</div>
+              <div class="metric-val" style="color:var(--ember)">+47.8 pp Lift</div>
+              <div class="metric-sub">Mistral 26.7%→74.4%, Nemotron +31.4 pp (RL), Meta 86.1% (+20.3 pp) on C99/math/abstention</div>
+            </div>
+          </div>
+
+          <div class="proof-actions">
+            <a class="btn btn-primary" href="https://whitecircle.com/halo/competition/submissions?submission=kaizotrillhelm/halo@opt-hf" target="_blank" rel="noopener">Verify Live on WhiteCircle.com ↗</a>
+            <a class="btn btn-secondary" href="proof/halo-2026-kaizotrillhelm-verification.pdf" target="_blank" rel="noopener">4-Page Verification Dossier (PDF) ↓</a>
+          </div>
+
+          <div class="proof-sublinks">
+            <a href="https://whitecircle.com/halo/competition/submissions" target="_blank" rel="noopener">All 14 Official Cards (search kaizotrillhelm) ↗</a>
+            <a href="https://huggingface.co/spaces/KaizoTrillhelm/halo-competition-2026" target="_blank" rel="noopener">Public Writeup (HF Space) ↗</a>
+            <a href="https://halo-aws-cockpit.lovable.app/" target="_blank" rel="noopener">Live Cockpit Demo ↗</a>
+            <a href="proof/halo-2026-snapshot.json" target="_blank" rel="noopener">SHA-256 Audit JSON ↓</a>
+          </div>
+
+          <p class="proof-digest">Pre-results intake verification snapshot (2026-12-16 UTC; not a prize certificate) · Records SHA-256: 1c05d5ee66fb2950…ffc2d2a · Zero external requests made on page load.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- 1. Interactive Scan Your Own Device Micro-Widget -->
     <section id="scanner" class="section">
       <div class="container">
@@ -1513,14 +1659,14 @@
           <div>
             <div class="eyebrow">05 · Release Map</div>
             <h2>Open Runtime Meets Private Compilation</h2>
-            <p class="sec-lead">Clear boundary between what ships publicly for everyone on Monday, Dec 14 and private enterprise compilation opening Friday, Dec 18.</p>
+            <p class="sec-lead">Clear boundary between public open-source releases under <code>@KaizoTrillhelm</code> and private commercial compilation opening Friday, Dec 18.</p>
           </div>
         </div>
 
         <div class="two-col">
           <div class="col-card">
             <div>
-              <div class="eyebrow" style="margin-bottom:6px">@KaizoTrillhelm · Free OSS (Drops Mon, Dec 14)</div>
+              <div class="eyebrow" style="margin-bottom:6px">@KaizoTrillhelm · Free OSS (Publicly Live)</div>
               <h3>Public Models, Library Kits &amp; Open Runtime</h3>
               <p>Free open-source runtime tools, public school and library starter kits, and open checkpoints published directly under <code>@KaizoTrillhelm</code>.</p>
               <ul class="check-list">
@@ -1532,6 +1678,7 @@
             <div class="hero-actions" style="margin-bottom:0">
               <a class="btn btn-secondary" href="https://github.com/kaizotrillhelm" target="_blank" rel="noopener">GitHub (@kaizotrillhelm)</a>
               <a class="btn btn-secondary" href="https://huggingface.co/KaizoTrillhelm" target="_blank" rel="noopener">Hugging Face</a>
+              <a class="btn btn-secondary" href="https://whitecircle.com/halo/competition/submissions?submission=kaizotrillhelm/halo@opt-hf" target="_blank" rel="noopener">Halo 2026 Proof ↗</a>
             </div>
           </div>
 
@@ -1607,6 +1754,8 @@
       </div>
       <div class="footer-links">
         <a href="mailto:founders@tentymodels.com">founders@tentymodels.com</a>
+        <a href="https://whitecircle.com/halo/competition/submissions?submission=kaizotrillhelm/halo@opt-hf" target="_blank" rel="noopener">Halo 2026 Proof</a>
+        <a href="proof/halo-2026-kaizotrillhelm-verification.pdf" target="_blank" rel="noopener">Verification PDF</a>
         <a href="https://github.com/kaizotrillhelm" target="_blank" rel="noopener">GitHub</a>
         <a href="https://huggingface.co/KaizoTrillhelm" target="_blank" rel="noopener">Hugging Face</a>
         <a href="https://x.com/kaizotrillhelm" target="_blank" rel="noopener">X (DMs open)</a>
