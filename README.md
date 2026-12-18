@@ -26,10 +26,8 @@ Then open `http://localhost:8080/`.
 2. Point `www` `CNAME` to `kaizotrillhelm.github.io`.
 3. Add a `CNAME` file containing `tentymodels.com` at the repository root (or set the Custom Domain under **Settings → Pages**).
 
-## Email List Endpoint
+## Email List Endpoint (`/api/waitlist`)
 
-The intake form in `index.html` posts `{ email, sector, note, source, edition }` as JSON (`Accept: application/json`) to any static-form or newsletter endpoint (such as Formspree, Buttondown, Web3Forms, or Supabase Edge Functions).
+The intake form in `index.html` posts `{ email, sector, note, source, edition }` as JSON (`Accept: application/json`) to `/api/waitlist`, served first-party on `tentymodels.com` and `www.tentymodels.com` by the Cloudflare Worker `tentymodels-waitlist` backed by D1 database `tentymodels-waitlist` (`../tenty-waitlist-worker/`, `0 B` third-party egress).
 
-To connect your live list, set either:
-- `data-endpoint="https://your-endpoint-url"` on `<form id="cta-form">` in `index.html`, or
-- `const WAITLIST_ENDPOINT = 'https://your-endpoint-url';` in the inline script of `index.html`.
+If a visitor is offline, browsing from `file://`, or the endpoint cannot be reached, the form never writes a fake signup to `localStorage`; instead it keeps the form unlocked and opens a prefilled `mailto:roy@tentymodels.com` fallback containing the visitor's email, sector, hero edition, and notes.

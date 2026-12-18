@@ -1712,7 +1712,7 @@
             <p style="margin:0;font-size:13.5px;color:var(--muted)">Zero spam, zero cold drip sequences—one note when the runtime drops and direct follow-up if you request a private compile.</p>
           </div>
 
-          <form id="cta-form" novalidate data-endpoint="">
+          <form id="cta-form" novalidate data-endpoint="/api/waitlist">
             <input class="cta-hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div class="form-grid">
               <div class="field">
@@ -1766,8 +1766,10 @@
   <script>
     (() => {
       const STORAGE_KEY = 'tenty_last_scene';
-      const WAITLIST_ENDPOINT = '';
-      const WAITLIST_STORAGE_KEY = 'tenty_waitlist_joined';
+      const WAITLIST_ENDPOINT = '/api/waitlist';
+      const WAITLIST_ORIGIN = 'https://tentymodels.com';
+      const WAITLIST_STORAGE_KEY = 'tenty_waitlist_confirmed_v1';
+      const LEGACY_UNSENT_WAITLIST_KEY = 'tenty_waitlist_joined';
       const SIMD_PROBE_BYTES = new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 10, 1, 8, 0, 65, 0, 253, 15, 253, 98, 11]);
 
       function detectDeviceProfile() {
@@ -2512,12 +2514,41 @@
 
       function syncMailto() {
         const subject = encodeURIComponent('Tenty Models — Early Private Compile (' + ctaSector.value + ')');
-        const parts = ['Sector: ' + ctaSector.value];
+        const parts = [];
+        if (ctaEmail.value.trim()) parts.push('Email: ' + ctaEmail.value.trim());
+        parts.push('Sector: ' + ctaSector.value);
+        if (current && current.key) parts.push('Hero Edition: ' + current.key);
         if (ctaNote.value.trim()) parts.push('Notes: ' + ctaNote.value.trim());
         const body = encodeURIComponent(parts.join('\n'));
         ctaMailto.href = 'mailto:roy@tentymodels.com?subject=' + subject + '&body=' + body;
       }
 
+      function resolveWaitlistEndpoint(rawEndpoint) {
+        const trimmed = (rawEndpoint || '').trim();
+        if (!trimmed) return '';
+        if (trimmed.startsWith('/')) {
+          if (location.hostname === 'tentymodels.com' || location.hostname === 'www.tentymodels.com') {
+            return trimmed;
+          }
+          if (location.protocol === 'http:' || location.protocol === 'https:') {
+            return WAITLIST_ORIGIN + trimmed;
+          }
+          return '';
+        }
+        return trimmed;
+      }
+
+      function triggerMailtoFallback(statusText) {
+        syncMailto();
+        setCtaStatus(statusText, 'err');
+        try {
+          window.location.href = ctaMailto.href;
+        } catch {
+          /* Direct link beside button remains clickable */
+        }
+      }
+
+      ctaEmail.addEventListener('input', syncMailto);
       ctaSector.addEventListener('change', syncMailto);
       ctaNote.addEventListener('input', syncMailto);
       syncMailto();
@@ -2566,6 +2597,7 @@
       }
 
       try {
+        localStorage.removeItem(LEGACY_UNSENT_WAITLIST_KEY);
         if (localStorage.getItem(WAITLIST_STORAGE_KEY)) {
           markJoined();
         }
@@ -2585,14 +2617,11 @@
           return;
         }
 
-        const endpoint = (ctaForm.dataset.endpoint || WAITLIST_ENDPOINT || '').trim();
-        if (!endpoint) {
-          try {
-            localStorage.setItem(WAITLIST_STORAGE_KEY, email);
-          } catch {
-            /* Ignore storage restrictions */
-          }
-          markJoined();
+        syncMailto();
+        const rawEndpoint = ctaForm.dataset.endpoint || WAITLIST_ENDPOINT || '';
+        const endpoint = resolveWaitlistEndpoint(rawEndpoint);
+        if (!endpoint || navigator.onLine === false) {
+          triggerMailtoFallback('Offline or no endpoint configured — opening a prefilled email to roy@tentymodels.com (or click the direct email link beside this button).');
           return;
         }
 
@@ -2626,7 +2655,7 @@
         } catch {
           ctaSubmit.disabled = false;
           ctaSubmit.textContent = 'Request Early Private Compile (Opens Dec 18)';
-          setCtaStatus("Couldn't reach the intake endpoint right now. Use the direct email link beside this button.", 'err');
+          triggerMailtoFallback("Couldn't reach the intake endpoint right now — opening a prefilled email to roy@tentymodels.com instead (or click the direct email link beside this button).");
         }
       });
 
